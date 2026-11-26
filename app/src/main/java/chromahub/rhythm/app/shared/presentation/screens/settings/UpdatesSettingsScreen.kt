@@ -174,6 +174,10 @@ import androidx.core.net.toUri
 
 @Composable
 fun UpdatesSettingsScreen(onBackClick: () -> Unit) {
+    if (chromahub.rhythm.app.BuildConfig.HAOKE_EDITION) {
+        chromahub.rhythm.app.updates.HaokeUpdatesScreen(onBackClick)
+        return
+    }
     val context = LocalContext.current
     val appSettings = AppSettings.getInstance(context)
     val updaterViewModel: AppUpdaterViewModel = rememberAppUpdaterViewModel()

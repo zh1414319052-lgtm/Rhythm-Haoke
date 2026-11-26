@@ -8,11 +8,7 @@ package chromahub.rhythm.app.features.local.presentation.components.settings
 import chromahub.rhythm.app.shared.presentation.components.icons.RhythmIcons
 import chromahub.rhythm.app.shared.presentation.components.icons.Icon
 
-import android.app.LocaleManager
 import android.content.Context
-import android.os.Build
-import android.os.LocaleList
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -36,8 +32,6 @@ import chromahub.rhythm.app.util.HapticUtils
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.core.os.LocaleListCompat
-import java.util.Locale
 import chromahub.rhythm.app.R
 import androidx.compose.ui.res.stringResource
 
@@ -49,6 +43,7 @@ data class LanguageOption(
 
 object LanguageHelper {
     val supportedLanguages = listOf(
+        LanguageOption("system", "Follow system", "跟随系统 / Follow system"),
         LanguageOption("en", "English", "English"),
         LanguageOption("ar", "Arabic", "العربية"),
         LanguageOption("bn", "Bengali", "বাংলা"),
@@ -74,45 +69,16 @@ object LanguageHelper {
         LanguageOption("uk", "Ukrainian", "Українська"),
         LanguageOption("uz", "Uzbek", "Oʻzbekcha"),
         LanguageOption("vi", "Vietnamese", "Tiếng Việt"),
-        LanguageOption("zh", "Chinese (Simplified)", "简体中文"),
-        LanguageOption("zh-TW", "Chinese (Traditional)", "繁體中文")
+        LanguageOption("zh", "Chinese (Simplified)", "简体中文")
     )
     
     fun getCurrentLanguage(context: Context): String {
-        val locale = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val localeManager = context.getSystemService(Context.LOCALE_SERVICE) as? LocaleManager
-            localeManager?.applicationLocales?.get(0) ?: Locale.getDefault()
-        } else {
-            val locales = AppCompatDelegate.getApplicationLocales()
-            if (locales.isEmpty) {
-                Locale.getDefault()
-            } else {
-                locales.get(0) ?: Locale.getDefault()
-            }
-        }
-        
-        val languageTag = locale.toLanguageTag()
-        // Try to match the exact language tag (e.g. fr-CA, pt-BR, zh-TW)
-        val exactMatch = supportedLanguages.firstOrNull { it.code.equals(languageTag, ignoreCase = true) }
-        if (exactMatch != null) return exactMatch.code
-        
-        // Try to match by language code (e.g. fr, pt, zh)
-        val languageCode = locale.language
-        val codeMatch = supportedLanguages.firstOrNull { it.code.equals(languageCode, ignoreCase = true) }
-        if (codeMatch != null) return codeMatch.code
-        
-        return "en" // default fallback
+        val selected = chromahub.rhythm.app.util.RhythmLocale.selection(context)
+        return if (selected.startsWith("zh", ignoreCase = true)) "zh" else selected
     }
     
     fun setLanguage(context: Context, languageCode: String) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val localeManager = context.getSystemService(Context.LOCALE_SERVICE) as? LocaleManager
-            localeManager?.applicationLocales = LocaleList.forLanguageTags(languageCode)
-        } else {
-            val locale = Locale.forLanguageTag(languageCode)
-            val localeList = LocaleListCompat.create(locale)
-            AppCompatDelegate.setApplicationLocales(localeList)
-        }
+        chromahub.rhythm.app.util.RhythmLocale.select(context, languageCode)
     }
 }
 
@@ -185,7 +151,7 @@ fun LanguageSwitcherBottomSheet(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = language.nativeName,
+                                    text = if (language.code == "system") stringResource(R.string.language_follow_system) else language.nativeName,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
                                     color = if (isSelected) {
@@ -196,7 +162,7 @@ fun LanguageSwitcherBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = language.displayName,
+                                    text = if (language.code == "system") stringResource(R.string.language_follow_system_description) else language.displayName,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isSelected) {
                                         MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)

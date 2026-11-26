@@ -316,9 +316,11 @@ fun HomeScreen(
 
     // Home section order bottom sheet state
     var showHomeSectionOrderSheet by remember { mutableStateOf(false) }
+    chromahub.rhythm.app.updates.HaokeUpdateBusy(showAddToPlaylistSheet || showCreatePlaylistDialog || showSongInfoSheet || showHomeSectionOrderSheet)
 
     val isLibraryRefreshing by musicViewModel.isLibraryRefreshing.collectAsState()
     var streamingIsRefreshing by remember { mutableStateOf(false) }
+    chromahub.rhythm.app.updates.HaokeUpdateBusy(isLibraryRefreshing || streamingIsRefreshing || streamingIsLoading)
     LaunchedEffect(streamingIsLoading) {
         if (!streamingIsLoading) streamingIsRefreshing = false
     }

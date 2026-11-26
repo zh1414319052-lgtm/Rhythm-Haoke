@@ -100,7 +100,7 @@ class RhythmStatsWidget : GlanceAppWidget() {
             GlanceTheme {
                 Box(
                     modifier = GlanceModifier.fillMaxSize()
-                        .cornerRadius(100.dp)
+                        .cornerRadius(20.dp)
                         .clickable(actionStartActivity<MainActivity>())
                 ) {
                     StatsWidgetContent(
@@ -156,22 +156,17 @@ class RhythmStatsWidget : GlanceAppWidget() {
         // Icon shown in the gem badge (crown for streaks, stats icon for days/sessions)
         val gemIconRes = if (gemContent == 1) R.drawable.ic_fire else R.drawable.ic_crown
 
-        val backgroundColor = GlanceTheme.colors.widgetBackground
+        val backgroundColor = StudioWidgetColors.widgetBackground
 
         Box(
             modifier = GlanceModifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             Box(
-                modifier = GlanceModifier.size(squareSize),
+                modifier = GlanceModifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Image(
-                    provider = ImageProvider(backgroundBitmap),
-                    contentDescription = null,
-                    modifier = GlanceModifier.fillMaxSize(),
-                    colorFilter = ColorFilter.tint(backgroundColor)
-                )
+                CookieWidgetBackground(color = backgroundColor)
 
                 Box(
                     modifier = GlanceModifier.fillMaxSize().padding(contentPadding),
@@ -189,13 +184,13 @@ class RhythmStatsWidget : GlanceAppWidget() {
                                 provider = ImageProvider(sunnyBitmap),
                                 contentDescription = null,
                                 modifier = GlanceModifier.size(containerSize),
-                                colorFilter = ColorFilter.tint(GlanceTheme.colors.primary)
+                                colorFilter = ColorFilter.tint(StudioWidgetColors.primary)
                             )
                             Image(
                                 provider = ImageProvider(R.drawable.ic_stats),
                                 contentDescription = null,
                                 modifier = GlanceModifier.size(noteSize),
-                                colorFilter = ColorFilter.tint(GlanceTheme.colors.primaryContainer)
+                                colorFilter = ColorFilter.tint(StudioWidgetColors.primaryContainer)
                             )
                         }
 
@@ -206,7 +201,7 @@ class RhythmStatsWidget : GlanceAppWidget() {
                             style = TextStyle(
                                 fontSize = mainFontSize,
                                 fontWeight = FontWeight.Bold,
-                                color = GlanceTheme.colors.primary
+                                color = StudioWidgetColors.primary
                             )
                         )
 
@@ -218,7 +213,7 @@ class RhythmStatsWidget : GlanceAppWidget() {
                             style = TextStyle(
                                 fontSize = unitFontSize,
                                 fontWeight = FontWeight.Medium,
-                                color = GlanceTheme.colors.primaryContainer
+                                color = StudioWidgetColors.onSurfaceVariant
                             )
                         )
 
@@ -236,7 +231,7 @@ class RhythmStatsWidget : GlanceAppWidget() {
                             provider = ImageProvider(circleBitmap),
                             contentDescription = null,
                             modifier = GlanceModifier.size(bestGemSize),
-                            colorFilter = ColorFilter.tint(GlanceTheme.colors.tertiary)
+                            colorFilter = ColorFilter.tint(StudioWidgetColors.tertiary)
                         )
                         Column(
                             modifier = GlanceModifier.size(bestGemSize).padding(top = (2 * scaleFactor).dp),
@@ -247,7 +242,7 @@ class RhythmStatsWidget : GlanceAppWidget() {
                                 provider = ImageProvider(gemIconRes),
                                 contentDescription = null,
                                 modifier = GlanceModifier.size(bestIconSize),
-                                colorFilter = ColorFilter.tint(GlanceTheme.colors.onTertiary)
+                                colorFilter = ColorFilter.tint(StudioWidgetColors.onTertiary)
                             )
                             Text(
                                 text = gemValue.toString(),
@@ -255,7 +250,7 @@ class RhythmStatsWidget : GlanceAppWidget() {
                                 style = TextStyle(
                                     fontSize = bestPillFontSize,
                                     fontWeight = FontWeight.Bold,
-                                    color = GlanceTheme.colors.onTertiary
+                                    color = StudioWidgetColors.onTertiary
                                 )
                             )
                         }

@@ -239,7 +239,7 @@ class AppUpdaterViewModel(
         }
 
         // Start periodic update checks
-        startPeriodicUpdateChecks()
+        if (!BuildConfig.HAOKE_EDITION) startPeriodicUpdateChecks()
     }
 
     /**
@@ -355,6 +355,8 @@ class AppUpdaterViewModel(
      * Check for updates by fetching the latest release from GitHub
      */
     fun checkForUpdates(force: Boolean = false) {
+        // Upstream APKs use another certificate. Haoke has its own signed feed/UI.
+        if (BuildConfig.HAOKE_EDITION) return
         viewModelScope.launch {
             val updatesEnabled = _appSettings.updatesEnabled.first()
             val autoCheckEnabled = _appSettings.autoCheckForUpdates.first()
@@ -815,6 +817,7 @@ class AppUpdaterViewModel(
      * Download the update by opening the browser to the download URL or starting in-app download
      */
     fun downloadUpdate() {
+        if (BuildConfig.HAOKE_EDITION) return
         viewModelScope.launch {
             val updatesEnabled = _appSettings.updatesEnabled.first()
 
@@ -1678,6 +1681,7 @@ class AppUpdaterViewModel(
      * Install the downloaded APK with improved error handling
      */
     fun installDownloadedApk() {
+        if (BuildConfig.HAOKE_EDITION) return
         val file = _downloadedFile.value
         if (file == null || !file.exists()) {
             _error.value = "No downloaded file found"

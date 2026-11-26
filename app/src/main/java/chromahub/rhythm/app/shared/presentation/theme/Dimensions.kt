@@ -39,17 +39,8 @@ object MusicDimensions {
     
     // Navigation and layout - responsive to DPI
     val bottomNavigationHeight: Dp
-        @Composable
-        get() = with(LocalDensity.current) {
-            // Dynamic sizing based on screen density for optimal touch targets and screen usage
-            val scaleFactor = when {
-                density < 1.5f -> 1.3f  // Low density devices: larger for better touch targets
-                density < 2.5f -> 1.1f  // Medium density devices: moderately larger
-                else -> 0.9f            // High density devices: slightly smaller to save screen space
-            }
-            (66f * scaleFactor).dp
-        }
-    
+        @Composable get() = 72.dp
+
     val topAppBarHeight = 64.dp
     val listItemHeight = 72.dp
     val listItemHeightCompact = 56.dp

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="download_offline">离线时无法下载</string>
+    <string name="download_started_named">正在下载 %1$s…</string>
+    <string name="download_completed_named">已下载 %1$s</string>
+    <string name="download_failed_named">无法下载 %1$s，请重试。</string>
+    <string name="download_failed_generic">下载失败，请检查网络连接和可用空间后重试。</string>
+    <string name="download_started_generic">正在下载曲目…</string>
+    <string name="download_completed_generic">曲目已下载</string>
+    <string name="download_removed">已移除下载</string>
+    <string name="download_remove_failed">无法移除下载，请重试。</string>
+    <string name="download_multiple">正在下载 %1$d 首曲目…</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="haoke_update_title">Haoke updates</string>
+    <string name="haoke_update_back">Back</string>
+    <string name="haoke_update_check">Check for Haoke updates</string>
+    <string name="haoke_update_checking">Checking…</string>
+    <string name="haoke_update_edition">Rhythm · Haoke optimized edition</string>
+    <string name="haoke_update_current">No newer compatible update is available.</string>
+    <string name="haoke_update_incompatible">An update is available for a different Android version or architecture.</string>
+    <string name="haoke_update_failed">Could not verify updates. Please try again later.</string>
+    <string name="haoke_update_automatic">Check automatically on Home</string>
+    <string name="haoke_update_privacy">Automatic checks run only while Home is idle in the foreground. You can also check manually here. Playback, editing, dialogs and background operation suspend automatic checks. Requests contain no account, music library or device identifier; the server still receives ordinary connection metadata. A closed app does not receive instant notifications.</string>
+    <string name="haoke_update_website">Open Haoke website</string>
+    <string name="haoke_update_attribution">Based on Rhythm by Anjishnu Nandi / cromaguy, GPL-3.0-or-later. Haoke uses an independent signing identity and can coexist with upstream.</string>
+    <string name="haoke_update_available">Haoke update · %1$s</string>
+    <string name="haoke_update_browser_hint">View this version’s notes and download options in your browser. You decide when to install.</string>
+    <string name="haoke_update_view">View update</string>
+    <string name="haoke_update_ignore">Ignore version</string>
+    <string name="haoke_update_later">Later</string>
+</resources>

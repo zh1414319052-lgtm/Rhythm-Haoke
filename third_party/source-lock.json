@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Pinned native/copy-left dependency sources and the new verifier source. Standard managed dependencies remain pinned in gradle/libs.versions.toml.",
+  "inputs": [
+    {
+      "name": "jellyfin-media3-wrapper",
+      "version": "1.9.0+1",
+      "revision": "af9ee4e26b2045e3ea6f2ebf4a18ac8ebfeae396",
+      "file": "jellyfin-media3-af9ee4e.tar.gz",
+      "url": "https://codeload.github.com/jellyfin/jellyfin-androidx-media/tar.gz/af9ee4e26b2045e3ea6f2ebf4a18ac8ebfeae396",
+      "restoreTo": "jellyfin-media3",
+      "license": "GPL-3.0",
+      "sha256": "fe27e86310eb466bb66c86dd86c7224a560bbd0b325c3338bdc9690214b8d66d",
+      "sizeBytes": 64847
+    },
+    {
+      "name": "androidx-media",
+      "revision": "7cc1056f840ce226598d3b990d4a6f7cd17e2831",
+      "file": "androidx-media-7cc1056-source.tar.gz",
+      "url": "https://codeload.github.com/androidx/media/tar.gz/7cc1056f840ce226598d3b990d4a6f7cd17e2831",
+      "restoreTo": "jellyfin-media3/media",
+      "license": "Apache-2.0",
+      "downloadFile": "androidx-media-7cc1056.tar.gz",
+      "downloadSha256": "f293119f56713ec293ebbc8fa80289baf9dc6b2e73bdc84f944e3977b91f2d23",
+      "omitPrefixes": [
+        "test_data/",
+        "demos/"
+      ],
+      "sha256": "26afec80b4448cb61d02c12e982686f61c5ec141c06c7a68de6aeb4d690bee18",
+      "sizeBytes": 5927681
+    },
+    {
+      "name": "ffmpeg",
+      "revision": "37c90f55d8b6c3948c79449b04755527b4ae1351",
+      "file": "ffmpeg-37c90f5.tar.gz",
+      "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/37c90f55d8b6c3948c79449b04755527b4ae1351",
+      "restoreTo": "jellyfin-media3/ffmpeg",
+      "license": "LGPL-2.1-or-later; optional components retain their own licenses",
+      "sha256": "7d1674419082f7370f93e45098a22bec84dc719a3f98c1bdd0796f10dcc10913",
+      "sizeBytes": 14771878
+    },
+    {
+      "name": "taglib-android-wrapper",
+      "version": "1.0.6",
+      "revision": "957fd7c2794457a14c1484fa3e3b58382aca4202",
+      "file": "taglib-android-957fd7c-source.tar.gz",
+      "url": "https://codeload.github.com/Kyant0/taglib/tar.gz/957fd7c2794457a14c1484fa3e3b58382aca4202",
+      "restoreTo": "taglib-android",
+      "license": "Apache-2.0",
+      "downloadFile": "taglib-android-957fd7c.tar.gz",
+      "downloadSha256": "318c422b6626500d8070aa4ef4bd03cd5d02f582edc5e4e3159787f2c9d132cd",
+      "omitPrefixes": [
+        "src/androidTest/assets/"
+      ],
+      "unavailableUpstreamGitlink": "1cbd910c3da4818e835ee6d6e467157366d5f1bb",
+      "haokeChange": "Rebuilt with public official TagLib v2.2.1 and a CMake minimum-version compatibility patch; JNI/Kotlin wrapper API retained.",
+      "sha256": "7fc6f6e19f41e2ff91bc31775e3b2f61ba07b731dd1c5878136bfcc1b5ba810c",
+      "sizeBytes": 70818
+    },
+    {
+      "name": "taglib-native",
+      "revision": "78298769de7485850613b0589d70503b8a8fc81c",
+      "file": "taglib-native-7829876-source.tar.gz",
+      "url": "https://codeload.github.com/taglib/taglib/tar.gz/78298769de7485850613b0589d70503b8a8fc81c",
+      "restoreTo": "taglib-android/src/main/cpp/taglib",
+      "license": "LGPL-2.1-or-later OR MPL-1.1",
+      "version": "2.2.1",
+      "omitPrefixes": [
+        "tests/data/"
+      ],
+      "downloadSha256": "840a9adf277ee80b8dcf590f7d55220d67577740ca467bc68784b6f7440fb9e7",
+      "sha256": "8392108312602aa022ad1c83aefe6c4fb010aa348ef89f93f50d816d029235f1",
+      "sizeBytes": 536875
+    },
+    {
+      "name": "jaudiotagger",
+      "version": "3.0.1",
+      "file": "jaudiotagger-3.0.1-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/net/jthink/jaudiotagger/3.0.1/jaudiotagger-3.0.1-sources.jar",
+      "license": "LGPL-3.0",
+      "downloadSha256": "d9c79a145944e6bc37579403843c9da84cd81459e42c9877351802ee284f5858",
+      "sha256": "d9c79a145944e6bc37579403843c9da84cd81459e42c9877351802ee284f5858",
+      "sizeBytes": 1031461
+    },
+    {
+      "name": "bouncycastle",
+      "version": "1.87",
+      "file": "bcprov-jdk15to18-1.87-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15to18/1.87/bcprov-jdk15to18-1.87-sources.jar",
+      "license": "Bouncy Castle License (MIT-style)",
+      "downloadSha256": "3cb76df4dfb4b33b828a01792032371d80142047deb6cdab773baaa94f1dcd1e",
+      "sha256": "3cb76df4dfb4b33b828a01792032371d80142047deb6cdab773baaa94f1dcd1e",
+      "sizeBytes": 5114305
+    },
+    {
+      "name": "utfcpp",
+      "revision": "df857efc5bbc2aa84012d865f7d7e9cccdc08562",
+      "file": "utfcpp-df857ef.tar.gz",
+      "url": "https://codeload.github.com/nemtrif/utfcpp/tar.gz/df857efc5bbc2aa84012d865f7d7e9cccdc08562",
+      "restoreTo": "taglib-android/src/main/cpp/taglib/3rdparty/utfcpp",
+      "license": "BSL-1.0",
+      "downloadSha256": "911ff4f13cc7bfece2b5f65e7468b962db19c9727f89d560b2617360af08f538",
+      "sha256": "911ff4f13cc7bfece2b5f65e7468b962db19c9727f89d560b2617360af08f538",
+      "sizeBytes": 28847
+    }
+  ]
+}

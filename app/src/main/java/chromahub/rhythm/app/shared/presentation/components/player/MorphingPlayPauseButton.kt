@@ -27,6 +27,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.toPath
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,6 +62,16 @@ fun MorphingPlayPauseButton(
     size: Dp = 56.dp,
     isMediaLoading: Boolean = false
 ) {
+    val settings = chromahub.rhythm.app.shared.data.model.AppSettings.getInstance(androidx.compose.ui.platform.LocalContext.current)
+    val expressive by settings.expressiveShapesEnabled.collectAsState()
+    if (!expressive) {
+        androidx.compose.material3.FilledIconButton(onClick = onClick, modifier = modifier.size(size), shape = CircleShape) {
+            if (isMediaLoading) androidx.compose.material3.CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+            else Icon(if (isPlaying) RhythmIcons.Pause else RhythmIcons.Play,
+                androidx.compose.ui.res.stringResource(chromahub.rhythm.app.R.string.studio_play_pause), Modifier.size(24.dp))
+        }
+        return
+    }
     val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
     val morphPath = remember { Path() }
     val matrix = remember { Matrix() }

@@ -21,12 +21,36 @@ plugins {
 //    alias(libs.plugins.kotlin.serialization)
 }
 
+// Haoke is an independent distribution. Source namespaces remain upstream-compatible.
+val haokeEdition = providers.gradleProperty("haokeEdition").orNull == "true"
+val upgradeFixture = haokeEdition && providers.gradleProperty("haokeUpgradeFixture").orNull == "true"
+val haokeStore = System.getenv("HAOKE_SIGNING_STORE")
+val haokeAlias = System.getenv("HAOKE_SIGNING_ALIAS")
+val haokeStorePass = System.getenv("HAOKE_SIGNING_STORE_PASSWORD")
+val haokeKeyPass = System.getenv("HAOKE_SIGNING_KEY_PASSWORD")
+val haokeSigningReady = listOf(haokeStore, haokeAlias, haokeStorePass, haokeKeyPass).all { !it.isNullOrBlank() }
+
+tasks.register("validateHaokeReleaseSigning") {
+    doLast {
+        check(!haokeEdition || haokeSigningReady) { "Haoke release requires its external production signing identity; no debug fallback." }
+        check(!upgradeFixture || project.findProperty("versionNameOverride")?.toString()?.contains("upgrade-fixture") == true) { "Upgrade fixture must be explicitly labeled and must never be delivered as the formal package." }
+    }
+}
+tasks.configureEach {
+    if (haokeEdition && name.matches(Regex("pre.*ReleaseBuild"))) dependsOn("validateHaokeReleaseSigning")
+}
+
 android {
     namespace = "chromahub.rhythm.app"
     compileSdk = 37
+    if (haokeEdition) sourceSets.getByName("release").apply {
+        manifest.srcFile("src/haoke/AndroidManifest.xml")
+        res.srcDir("src/haoke/res")
+    }
 
     defaultConfig {
-        applicationId = "chromahub.rhythm.app"
+        applicationId = if (haokeEdition) "org.haoke.rhythm" else "chromahub.rhythm.app"
+        buildConfigField("boolean", "HAOKE_EDITION", haokeEdition.toString())
         minSdk = 26
         targetSdk = 37
         
@@ -53,6 +77,7 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
+    testBuildType = if (haokeEdition) "release" else "debug"
 
     // Product flavors for different distribution channels
     flavorDimensions += "distribution"
@@ -60,7 +85,7 @@ android {
     productFlavors {
         create("fdroid") {
             dimension = "distribution"
-            applicationId = "chromahub.rhythm.app"
+            applicationId = if (haokeEdition) "org.haoke.rhythm" else "chromahub.rhythm.app"
             
             // F-Droid build: Enable all features (FOSS ethos)
             buildConfigField("boolean", "ENABLE_YOUTUBE_MUSIC", "true")
@@ -72,12 +97,12 @@ android {
             buildConfigField("boolean", "ENABLE_WIKIPEDIA", "true")
             buildConfigField("String", "FLAVOR", "\"fdroid\"")
             
-            versionNameSuffix = "-fdroid"
+            versionNameSuffix = if (haokeEdition) "" else "-fdroid"
         }
         
         create("github") {
             dimension = "distribution"
-            applicationId = "chromahub.rhythm.app"
+            applicationId = if (haokeEdition) "org.haoke.rhythm" else "chromahub.rhythm.app"
             
             // GitHub releases: Enable all features (same as F-Droid)
             buildConfigField("boolean", "ENABLE_YOUTUBE_MUSIC", "true")
@@ -89,12 +114,22 @@ android {
             buildConfigField("boolean", "ENABLE_WIKIPEDIA", "true")
             buildConfigField("String", "FLAVOR", "\"github\"")
             
-            versionNameSuffix = "-gh"
+            versionNameSuffix = if (haokeEdition) "" else "-gh"
         }
     }
 
     val signingProperties = getProperties(".config/keystore.properties")
-    val releaseSigning = if (signingProperties != null) {
+    val releaseSigning = if (haokeEdition && haokeSigningReady) {
+        signingConfigs.create("haokeRelease") {
+            storeFile = file(haokeStore!!)
+            storeType = "PKCS12"
+            keyAlias = haokeAlias
+            storePassword = haokeStorePass
+            keyPassword = haokeKeyPass
+        }
+    } else if (haokeEdition) {
+        null
+    } else if (signingProperties != null) {
         signingConfigs.create("release") {
             keyAlias = signingProperties.property("key_alias")
             keyPassword = signingProperties.property("key_password")
@@ -110,8 +145,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = !upgradeFixture
+            isShrinkResources = !upgradeFixture
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -136,7 +171,7 @@ android {
             versionNameSuffix = "-debug"
             //isMinifyEnabled = false
             //isDebuggable = true
-            signingConfig = releaseSigning
+            signingConfig = if (haokeEdition) signingConfigs.getByName("debug") else releaseSigning
         }
         // Required by the macrobenchmark module for baseline profile generation.
         // Mirrors release (fully minified + signed) so the profile reflects production.
@@ -171,6 +206,13 @@ android {
         includeInApk = false
         // Disables dependency metadata when building Android App Bundles
         includeInBundle = false
+    }
+
+    bundle {
+        language {
+            // The in-app language picker must work offline in bundle installs too.
+            enableSplit = false
+        }
     }
 
     packaging {
@@ -223,6 +265,8 @@ androidComponents {
 }
 
 dependencies {
+    // Lightweight Ed25519 API also supports Android 8–12; no provider registration.
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
     implementation(libs.androidx.compose.ui.unit)
     // Desugaring library
     coreLibraryDesugaring(libs.androidx.desugar.jdk.libs)
@@ -289,7 +333,8 @@ dependencies {
     
     // Audio metadata editing
     implementation(libs.net.jthink.jaudiotagger)
-    implementation(libs.taglib)
+    if (haokeEdition) implementation(files(rootProject.file("third_party/taglib-haoke-1.0.6.aar")))
+    else implementation(libs.taglib)
     
     // Network
     implementation(libs.com.squareup.retrofit2.retrofit)
@@ -326,6 +371,7 @@ dependencies {
 
     // Testing
     testImplementation(libs.junit)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     testImplementation(libs.com.squareup.okhttp3.mockwebserver3)
     // Real org.json for JVM tests; android.jar only has stubs.
     testImplementation(libs.org.json)

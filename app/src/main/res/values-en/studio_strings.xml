@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="studio_font_desc">Clear Chinese and English typography</string>
+  <string name="studio_scope_local">Local</string>
+  <string name="studio_scope_streaming">Self-hosted</string>
+  <string name="studio_toggle_theme">Toggle light and dark theme</string>
+  <string name="studio_welcome_title">Make time\nfor your music</string>
+  <string name="studio_welcome_description">Play local music and connect your own music server.</string>
+  <string name="studio_now_playing">Now playing</string>
+  <string name="studio_more_controls">More controls</string>
+  <string name="studio_favorite">Favorite</string>
+  <string name="studio_shuffle">Shuffle</string>
+  <string name="studio_previous">Previous track</string>
+  <string name="studio_next">Next track</string>
+  <string name="studio_play_pause">Play or pause</string>
+  <string name="studio_repeat">Repeat</string>
+  <string name="studio_lyrics">Lyrics</string>
+  <string name="studio_queue">Queue</string>
+  <string name="studio_equalizer">Equalizer</string>
+  <string name="studio_song_count">%1$d songs</string>
+  <string name="studio_widget_loading">Loading widget…</string>
+</resources>

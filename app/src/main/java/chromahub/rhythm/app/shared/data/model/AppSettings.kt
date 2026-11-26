@@ -797,7 +797,7 @@ class AppSettings private constructor(context: Context) {
     private val _onlineOnlyLyrics = MutableStateFlow(_lyricsSourcePreference.value == LyricsSourcePreference.API_FIRST)
     val onlineOnlyLyrics: StateFlow<Boolean> = _onlineOnlyLyrics.asStateFlow()
     
-    private val _showLyricsBackgroundArtwork = MutableStateFlow(prefs.getBoolean(KEY_SHOW_LYRICS_BACKGROUND_ARTWORK, true))
+    private val _showLyricsBackgroundArtwork = MutableStateFlow(prefs.getBoolean(KEY_SHOW_LYRICS_BACKGROUND_ARTWORK, false))
     val showLyricsBackgroundArtwork: StateFlow<Boolean> = _showLyricsBackgroundArtwork.asStateFlow()
 
     private val _showLyricsTranslation = MutableStateFlow(prefs.getBoolean(KEY_SHOW_LYRICS_TRANSLATION, true))
@@ -845,10 +845,10 @@ class AppSettings private constructor(context: Context) {
     private val _amoledTheme = MutableStateFlow(prefs.getBoolean(KEY_AMOLED_THEME, false))
     val amoledTheme: StateFlow<Boolean> = _amoledTheme.asStateFlow()
 
-    private val _floatingNavigationBar = MutableStateFlow(prefs.getBoolean(KEY_FLOATING_NAVIGATION_BAR, true))
+    private val _floatingNavigationBar = MutableStateFlow(prefs.getBoolean(KEY_FLOATING_NAVIGATION_BAR, false))
     val floatingNavigationBar: StateFlow<Boolean> = _floatingNavigationBar.asStateFlow()
     
-    private val _useDynamicColors = MutableStateFlow(prefs.getBoolean(KEY_USE_DYNAMIC_COLORS, true))
+    private val _useDynamicColors = MutableStateFlow(prefs.getBoolean(KEY_USE_DYNAMIC_COLORS, false))
     val useDynamicColors: StateFlow<Boolean> = _useDynamicColors.asStateFlow()
     
     // Artist Separator Settings
@@ -871,10 +871,10 @@ class AppSettings private constructor(context: Context) {
     private val _customColorScheme = MutableStateFlow(prefs.getString(KEY_CUSTOM_COLOR_SCHEME, "Default") ?: "Default")
     val customColorScheme: StateFlow<String> = _customColorScheme.asStateFlow()
     
-    private val _customFont = MutableStateFlow(prefs.getString(KEY_CUSTOM_FONT, "Geom") ?: "Geom")
+    private val _customFont = MutableStateFlow(prefs.getString(KEY_CUSTOM_FONT, "Noto Sans SC") ?: "Noto Sans SC")
     val customFont: StateFlow<String> = _customFont.asStateFlow()
     
-    private val _colorSource = MutableStateFlow(prefs.getString(KEY_COLOR_SOURCE, "MONET") ?: "MONET")
+    private val _colorSource = MutableStateFlow(prefs.getString(KEY_COLOR_SOURCE, "CUSTOM") ?: "CUSTOM")
     val colorSource: StateFlow<String> = _colorSource.asStateFlow()
     
     private val _extractedAlbumColors = MutableStateFlow(prefs.getString(KEY_EXTRACTED_ALBUM_COLORS, null))
@@ -890,10 +890,10 @@ class AppSettings private constructor(context: Context) {
     val customFontFamily: StateFlow<String> = _customFontFamily.asStateFlow()
     
     // Player Theme Settings
-    private val _playerThemeId = MutableStateFlow(prefs.getString(KEY_PLAYER_THEME_ID, "EXPRESSIVE") ?: "EXPRESSIVE")
+    private val _playerThemeId = MutableStateFlow(prefs.getString(KEY_PLAYER_THEME_ID, "MATERIAL") ?: "MATERIAL")
     val playerThemeId: StateFlow<String> = _playerThemeId.asStateFlow()
     
-    private val _miniPlayerThemeId = MutableStateFlow(prefs.getString(KEY_MINI_PLAYER_THEME_ID, "EXPRESSIVE") ?: "EXPRESSIVE")
+    private val _miniPlayerThemeId = MutableStateFlow(prefs.getString(KEY_MINI_PLAYER_THEME_ID, "MATERIAL") ?: "MATERIAL")
     val miniPlayerThemeId: StateFlow<String> = _miniPlayerThemeId.asStateFlow()
     
     // Library Settings
@@ -903,7 +903,7 @@ class AppSettings private constructor(context: Context) {
     val albumViewType: StateFlow<AlbumViewType> = _albumViewType.asStateFlow()
     
     private val _artistViewType = MutableStateFlow(
-        ArtistViewType.valueOf(prefs.getString(KEY_ARTIST_VIEW_TYPE, ArtistViewType.GRID.name) ?: ArtistViewType.GRID.name)
+        ArtistViewType.valueOf(prefs.getString(KEY_ARTIST_VIEW_TYPE, ArtistViewType.LIST.name) ?: ArtistViewType.LIST.name)
     )
     val artistViewType: StateFlow<ArtistViewType> = _artistViewType.asStateFlow()
     
@@ -4640,12 +4640,13 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
      * This implements a webhook-style system using smart polling
      */
     private fun shouldRunUpdateNotificationWorker(): Boolean {
-        return _updatesEnabled.value &&
+        return !BuildConfig.HAOKE_EDITION && _updatesEnabled.value &&
             _autoCheckForUpdates.value &&
             (_updateNotificationsEnabled.value || _updateStatusNotificationsEnabled.value)
     }
 
     private fun scheduleUpdateNotificationWorker() {
+        if (BuildConfig.HAOKE_EDITION) { cancelUpdateNotificationWorker(); return }
         try {
             // Get the check interval from settings (default 6 hours)
             val intervalHours = _updateCheckIntervalHours.value.toLong()
@@ -4715,6 +4716,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
      * Trigger an immediate update check (useful for testing)
      */
     fun triggerImmediateUpdateCheck() {
+        if (BuildConfig.HAOKE_EDITION) return
         try {
             val workRequest = OneTimeWorkRequestBuilder<chromahub.rhythm.app.worker.UpdateNotificationWorker>()
                 .build()
@@ -5486,10 +5488,10 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         _useSystemTheme.value = prefs.getBoolean(KEY_USE_SYSTEM_THEME, true)
         _darkMode.value = prefs.getBoolean(KEY_DARK_MODE, true)
         _amoledTheme.value = prefs.getBoolean(KEY_AMOLED_THEME, false)
-        _floatingNavigationBar.value = prefs.getBoolean(KEY_FLOATING_NAVIGATION_BAR, true)
+        _floatingNavigationBar.value = prefs.getBoolean(KEY_FLOATING_NAVIGATION_BAR, false)
         _useDynamicColors.value = prefs.getBoolean(KEY_USE_DYNAMIC_COLORS, false)
         _customColorScheme.value = prefs.getString(KEY_CUSTOM_COLOR_SCHEME, "Default") ?: "Default"
-        _customFont.value = prefs.getString(KEY_CUSTOM_FONT, "Geom") ?: "Geom"
+        _customFont.value = prefs.getString(KEY_CUSTOM_FONT, "Noto Sans SC") ?: "Noto Sans SC"
         
         // Library Settings
         _albumViewType.value = AlbumViewType.valueOf(prefs.getString(KEY_ALBUM_VIEW_TYPE, AlbumViewType.GRID.name) ?: AlbumViewType.GRID.name)
@@ -5530,7 +5532,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         _trimLyrics.value = prefs.getBoolean(KEY_TRIM_LYRICS, true)
         _lyricNoAnimation.value = prefs.getBoolean(KEY_LYRIC_NO_ANIMATION, false)
         _translationAutoWord.value = prefs.getBoolean(KEY_TRANSLATION_AUTO_WORD, false)
-        _showLyricsBackgroundArtwork.value = prefs.getBoolean(KEY_SHOW_LYRICS_BACKGROUND_ARTWORK, true)
+        _showLyricsBackgroundArtwork.value = prefs.getBoolean(KEY_SHOW_LYRICS_BACKGROUND_ARTWORK, false)
         _searchHistory.value = prefs.getString(KEY_SEARCH_HISTORY, null)
         _showKeyboardOnSearchOpen.value = prefs.getBoolean(KEY_SHOW_KEYBOARD_ON_SEARCH_OPEN, true)
         _playlists.value = prefs.getString(KEY_PLAYLISTS, null)
@@ -5759,12 +5761,12 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         _playerMergeControlsToBottom.value = prefs.getBoolean(KEY_PLAYER_MERGE_CONTROLS_TO_BOTTOM, true)
         _playerGlassIntensity.value = prefs.getFloat(KEY_PLAYER_GLASS_INTENSITY, 1.0f)
         _playerLyricsTextSize.value = prefs.getFloat(KEY_PLAYER_LYRICS_TEXT_SIZE, 1.0f)
-        _playerLyricsAlignment.value = prefs.getString(KEY_PLAYER_LYRICS_ALIGNMENT, "CENTER") ?: "CENTER"
+        _playerLyricsAlignment.value = prefs.getString(KEY_PLAYER_LYRICS_ALIGNMENT, "START") ?: "START"
         _playerShowArtBelowLyrics.value = prefs.getBoolean(KEY_PLAYER_SHOW_ART_BELOW_LYRICS, true)
-        _playerShowSeekButtons.value = prefs.getBoolean(KEY_PLAYER_SHOW_SEEK_BUTTONS, true)
-        _playerTextAlignment.value = prefs.getString(KEY_PLAYER_TEXT_ALIGNMENT, "CENTER") ?: "CENTER"
-        _playerShowSongInfoOnArtwork.value = prefs.getBoolean(KEY_PLAYER_SHOW_SONG_INFO_ON_ARTWORK, true)
-        _playerArtworkCornerRadius.value = prefs.getInt(KEY_PLAYER_ARTWORK_CORNER_RADIUS, 28)
+        _playerShowSeekButtons.value = prefs.getBoolean(KEY_PLAYER_SHOW_SEEK_BUTTONS, false)
+        _playerTextAlignment.value = prefs.getString(KEY_PLAYER_TEXT_ALIGNMENT, "START") ?: "START"
+        _playerShowSongInfoOnArtwork.value = prefs.getBoolean(KEY_PLAYER_SHOW_SONG_INFO_ON_ARTWORK, false)
+        _playerArtworkCornerRadius.value = prefs.getInt(KEY_PLAYER_ARTWORK_CORNER_RADIUS, 20)
         _playerShowAudioQualityBadges.value = prefs.getBoolean(KEY_PLAYER_SHOW_AUDIO_QUALITY_BADGES, true)
         _expressiveQualityBadgeAlwaysVisible.value = prefs.getBoolean(KEY_EXPRESSIVE_QUALITY_BADGE_ALWAYS_VISIBLE, false)
         
@@ -6288,7 +6290,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         prefs.edit { putFloat(KEY_PLAYER_LYRICS_TEXT_SIZE, _playerLyricsTextSize.value) }
     }
 
-    private val _playerLyricsAlignment = MutableStateFlow(prefs.getString(KEY_PLAYER_LYRICS_ALIGNMENT, "CENTER") ?: "CENTER")
+    private val _playerLyricsAlignment = MutableStateFlow(prefs.getString(KEY_PLAYER_LYRICS_ALIGNMENT, "START") ?: "START")
     val playerLyricsAlignment: StateFlow<String> = _playerLyricsAlignment.asStateFlow()
     fun setPlayerLyricsAlignment(value: String) {
         _playerLyricsAlignment.value = value
@@ -6302,28 +6304,28 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         prefs.edit { putBoolean(KEY_PLAYER_SHOW_ART_BELOW_LYRICS, value) }
     }
     
-    private val _playerShowSeekButtons = MutableStateFlow(prefs.getBoolean(KEY_PLAYER_SHOW_SEEK_BUTTONS, true))
+    private val _playerShowSeekButtons = MutableStateFlow(prefs.getBoolean(KEY_PLAYER_SHOW_SEEK_BUTTONS, false))
     val playerShowSeekButtons: StateFlow<Boolean> = _playerShowSeekButtons.asStateFlow()
     fun setPlayerShowSeekButtons(value: Boolean) {
         _playerShowSeekButtons.value = value
         prefs.edit { putBoolean(KEY_PLAYER_SHOW_SEEK_BUTTONS, value) }
     }
     
-    private val _playerTextAlignment = MutableStateFlow(prefs.getString(KEY_PLAYER_TEXT_ALIGNMENT, "CENTER") ?: "CENTER")
+    private val _playerTextAlignment = MutableStateFlow(prefs.getString(KEY_PLAYER_TEXT_ALIGNMENT, "START") ?: "START")
     val playerTextAlignment: StateFlow<String> = _playerTextAlignment.asStateFlow()
     fun setPlayerTextAlignment(value: String) {
         _playerTextAlignment.value = value
         prefs.edit { putString(KEY_PLAYER_TEXT_ALIGNMENT, value) }
     }
     
-    private val _playerShowSongInfoOnArtwork = MutableStateFlow(prefs.getBoolean(KEY_PLAYER_SHOW_SONG_INFO_ON_ARTWORK, true))
+    private val _playerShowSongInfoOnArtwork = MutableStateFlow(prefs.getBoolean(KEY_PLAYER_SHOW_SONG_INFO_ON_ARTWORK, false))
     val playerShowSongInfoOnArtwork: StateFlow<Boolean> = _playerShowSongInfoOnArtwork.asStateFlow()
     fun setPlayerShowSongInfoOnArtwork(value: Boolean) {
         _playerShowSongInfoOnArtwork.value = value
         prefs.edit { putBoolean(KEY_PLAYER_SHOW_SONG_INFO_ON_ARTWORK, value) }
     }
     
-    private val _playerArtworkCornerRadius = MutableStateFlow(prefs.getInt(KEY_PLAYER_ARTWORK_CORNER_RADIUS, 28))
+    private val _playerArtworkCornerRadius = MutableStateFlow(prefs.getInt(KEY_PLAYER_ARTWORK_CORNER_RADIUS, 20))
     val playerArtworkCornerRadius: StateFlow<Int> = _playerArtworkCornerRadius.asStateFlow()
     fun setPlayerArtworkCornerRadius(value: Int) {
         _playerArtworkCornerRadius.value = value.coerceIn(0, 40)
@@ -6345,7 +6347,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
     }
     
     // Player Progress Bar Style
-    private val _playerProgressStyle = MutableStateFlow(prefs.getString(KEY_PLAYER_PROGRESS_STYLE, "WAVY") ?: "WAVY")
+    private val _playerProgressStyle = MutableStateFlow(prefs.getString(KEY_PLAYER_PROGRESS_STYLE, "THIN") ?: "THIN")
     val playerProgressStyle: StateFlow<String> = _playerProgressStyle.asStateFlow()
     fun setPlayerProgressStyle(value: String) {
         _playerProgressStyle.value = value
@@ -6399,7 +6401,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         prefs.edit { putBoolean(KEY_MINIPLAYER_SHOW_ARTWORK, value) }
     }
     
-    private val _miniPlayerArtworkSize = MutableStateFlow(prefs.getInt(KEY_MINIPLAYER_ARTWORK_SIZE, 56))
+    private val _miniPlayerArtworkSize = MutableStateFlow(prefs.getInt(KEY_MINIPLAYER_ARTWORK_SIZE, 40))
     val miniPlayerArtworkSize: StateFlow<Int> = _miniPlayerArtworkSize.asStateFlow()
     fun setMiniPlayerArtworkSize(value: Int) {
         _miniPlayerArtworkSize.value = value
@@ -6413,7 +6415,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         prefs.edit { putInt(KEY_MINIPLAYER_CORNER_RADIUS, value) }
     }
     
-    private val _miniPlayerShowTime = MutableStateFlow(prefs.getBoolean(KEY_MINIPLAYER_SHOW_TIME, true))
+    private val _miniPlayerShowTime = MutableStateFlow(prefs.getBoolean(KEY_MINIPLAYER_SHOW_TIME, false))
     val miniPlayerShowTime: StateFlow<Boolean> = _miniPlayerShowTime.asStateFlow()
     fun setMiniPlayerShowTime(value: Boolean) {
         _miniPlayerShowTime.value = value
@@ -6737,7 +6739,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
     // ==================== Expressive MaterialShapes Settings ====================
     
     // Master toggle for expressive shapes feature
-    private val _expressiveShapesEnabled = MutableStateFlow(prefs.getBoolean(KEY_EXPRESSIVE_SHAPES_ENABLED, true))
+    private val _expressiveShapesEnabled = MutableStateFlow(prefs.getBoolean(KEY_EXPRESSIVE_SHAPES_ENABLED, false))
     val expressiveShapesEnabled: StateFlow<Boolean> = _expressiveShapesEnabled.asStateFlow()
     fun setExpressiveShapesEnabled(value: Boolean) {
         _expressiveShapesEnabled.value = value
@@ -6751,7 +6753,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
 
 
 
-    private val _showSettingsSuggestions = MutableStateFlow(prefs.getBoolean(KEY_SHOW_SETTINGS_SUGGESTIONS, true))
+    private val _showSettingsSuggestions = MutableStateFlow(prefs.getBoolean(KEY_SHOW_SETTINGS_SUGGESTIONS, false))
     val showSettingsSuggestions: StateFlow<Boolean> = _showSettingsSuggestions.asStateFlow()
     fun setShowSettingsSuggestions(show: Boolean) {
         prefs.edit { putBoolean(KEY_SHOW_SETTINGS_SUGGESTIONS, show) }

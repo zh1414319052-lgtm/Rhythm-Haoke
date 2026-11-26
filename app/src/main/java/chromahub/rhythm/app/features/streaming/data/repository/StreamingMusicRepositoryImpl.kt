@@ -46,6 +46,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.sync.Mutex
@@ -126,7 +128,12 @@ class StreamingMusicRepositoryImpl(
     @Volatile
     private var artistEnrichmentJob: Job? = null
 
-    private val downloadedSongsMap = LinkedHashMap<String, StreamingSong>()
+    private val downloadedSongsMap = java.util.Collections.synchronizedMap(LinkedHashMap<String, StreamingSong>())
+    // Bounded lock striping: a duplicate download/removal cannot race its own file.
+    private val downloadLocks = Array(16) { Mutex() }
+    private fun downloadLock(songId: String) = downloadLocks[(songId.hashCode() and Int.MAX_VALUE) % downloadLocks.size]
+    private fun downloadedSongsSnapshot(): List<StreamingSong> =
+        synchronized(downloadedSongsMap) { downloadedSongsMap.values.toList() }
     private val gson = com.google.gson.Gson()
     private val repositoryScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private val catalogCacheWriter = CatalogCacheWriter()
@@ -160,6 +167,7 @@ class StreamingMusicRepositoryImpl(
     private var catalogLibraryMarker: String? = null
 
     init {
+        CompleteDownloadWriter.cleanAbandonedParts(downloadDirectory)
         loadDownloadedSongsIndex()
         // Started here, once the fields the load uses are initialized.
         initialCatalogLoad = BackgroundLoad(repositoryScope) { loadCatalogCacheForActiveService() }
@@ -220,34 +228,33 @@ class StreamingMusicRepositoryImpl(
         }
     }
 
-    private fun saveDownloadedSongsIndex() {
-        val list = downloadedSongsMap.values.toList()
-        downloadedSongsFlow.value = list
-        try {
+    @Synchronized
+    private fun saveDownloadedSongsIndex(): Boolean {
+        val list = downloadedSongsSnapshot()
+        return try {
             val indexFile = java.io.File(downloadDirectory, "downloaded_songs.json")
-            val json = gson.toJson(list)
-            indexFile.writeText(json)
+            val bytes = gson.toJson(list).toByteArray(Charsets.UTF_8)
+            CompleteDownloadWriter.write(indexFile, bytes.inputStream(), bytes.size.toLong())
+            downloadedSongsFlow.value = list
+            true
         } catch (e: Exception) {
             Log.e("StreamingMusicRepo", "Error saving downloaded songs index", e)
+            false
         }
     }
 
-    private val audioExtensions = listOf(".mp3", ".flac", ".m4a", ".aac", ".ogg", ".opus", ".wav", ".wma", ".webm")
-
-    fun getDownloadFile(songId: String, extension: String = ".mp3"): java.io.File {
-        val safeName = songId.replace(":", "_").replace("/", "_").replace("\\", "_")
-        val ext = if (extension.startsWith(".")) extension else ".$extension"
-        val exactFile = java.io.File(downloadDirectory, "$safeName$ext")
-        if (exactFile.exists() && exactFile.length() > 0) return exactFile
-
-        for (candidateExt in audioExtensions) {
-            val candidate = java.io.File(downloadDirectory, "$safeName$candidateExt")
-            if (candidate.exists() && candidate.length() > 0) {
-                return candidate
-            }
-        }
-        return exactFile
+    @Synchronized
+    private fun registerCompletedDownload(song: StreamingSong): Boolean {
+        val previous = downloadedSongsMap.put(song.id, song)
+        if (saveDownloadedSongsIndex()) return true
+        if (previous == null) downloadedSongsMap.remove(song.id)
+        else downloadedSongsMap[song.id] = previous
+        return false
     }
+
+    // Upstream PR #700: lookup has no dependency on instance-field initialization order.
+    fun getDownloadFile(songId: String, extension: String = ".mp3"): java.io.File =
+        DownloadFiles.resolve(downloadDirectory, songId, extension)
 
     private fun extractExtension(contentDisposition: String?, contentType: String?): String {
         if (!contentDisposition.isNullOrBlank()) {
@@ -256,7 +263,7 @@ class StreamingMusicRepositoryImpl(
             val filename = filenameMatch?.groupValues?.get(1)?.trim()
             if (!filename.isNullOrBlank() && filename.contains(".")) {
                 val ext = "." + filename.substringAfterLast(".").lowercase()
-                if (ext in audioExtensions) return ext
+                if (ext in DownloadFiles.AUDIO_EXTENSIONS) return ext
             }
         }
         if (!contentType.isNullOrBlank()) {
@@ -478,7 +485,7 @@ class StreamingMusicRepositoryImpl(
 
     override suspend fun getRecommendations(limit: Int): List<StreamingSong> {
         if (appSettings.offlineMode.value) {
-            return downloadedSongsMap.values.shuffled().take(limit.coerceAtLeast(1))
+            return downloadedSongsSnapshot().shuffled().take(limit.coerceAtLeast(1))
         }
         val activePrefix = "${activeServiceId()}::"
         return songCache.values
@@ -490,7 +497,7 @@ class StreamingMusicRepositoryImpl(
 
     override suspend fun getNewReleases(limit: Int): List<StreamingAlbum> {
         if (appSettings.offlineMode.value) {
-            return deriveAlbumsFromSongs(downloadedSongsMap.values.toList(), limit)
+            return deriveAlbumsFromSongs(downloadedSongsSnapshot().toList(), limit)
         }
         if (!isServiceConnected(activeServiceId())) {
             return emptyList()
@@ -904,7 +911,7 @@ class StreamingMusicRepositoryImpl(
     override suspend fun getRelatedTracks(songId: String, limit: Int): List<StreamingSong> {
         if (appSettings.offlineMode.value) {
             val song = downloadedSongsMap[songId] ?: return emptyList()
-            return downloadedSongsMap.values.filter { 
+            return downloadedSongsSnapshot().filter {
                 it.artist.equals(song.artist, ignoreCase = true) && it.id != song.id 
             }.take(limit)
         }
@@ -1020,14 +1027,14 @@ class StreamingMusicRepositoryImpl(
 
         // Offline / Failure Fallback:
         // 1. Try matching exactly by albumId
-        val matchesByAlbumId = downloadedSongsMap.values.filter { it.albumId == albumId }
+        val matchesByAlbumId = downloadedSongsSnapshot().filter { it.albumId == albumId }
         if (matchesByAlbumId.isNotEmpty()) {
             return matchesByAlbumId
         }
         
         // 2. Try matching by legacy title/artist
         if (albumTitle.isNotBlank()) {
-            return downloadedSongsMap.values.filter {
+            return downloadedSongsSnapshot().filter {
                 it.album.equals(albumTitle, ignoreCase = true) &&
                 (it.albumArtist.equals(albumArtist, ignoreCase = true) || it.artist.equals(albumArtist, ignoreCase = true))
             }
@@ -1062,7 +1069,7 @@ class StreamingMusicRepositoryImpl(
 
         // Offline / Failure Fallback:
         val artistSongs = cachedSongsForArtist(artistName).ifEmpty {
-            downloadedSongsMap.values.filter { it.artist.equals(artistName, ignoreCase = true) }
+            downloadedSongsSnapshot().filter { it.artist.equals(artistName, ignoreCase = true) }
         }
         return deriveAlbumsFromSongs(artistSongs, 100)
     }
@@ -1126,10 +1133,34 @@ class StreamingMusicRepositoryImpl(
     }
 
     override suspend fun downloadSong(songId: String): Boolean = withContext(Dispatchers.IO) {
-        if (isDownloaded(songId)) return@withContext true
+        downloadLock(songId).withLock { downloadSongLocked(songId) }
+    }
+
+    private suspend fun downloadSongLocked(songId: String): Boolean {
+        if (isDownloaded(songId) && downloadedSongsMap.containsKey(songId)) return true
         
-        val (serviceId, providerId) = decodeSongId(songId) ?: return@withContext false
+        val (serviceId, providerId) = decodeSongId(songId) ?: return false
         
+        var song = songCache[songId]
+            ?: songsFlow.value.filterIsInstance<StreamingSong>().firstOrNull { it.id == songId }
+            ?: likedSongsFlow.value.firstOrNull { it.id == songId }
+            ?: downloadedSongsMap[songId]
+
+        if (song == null) {
+            song = (getSongById(songId) as? StreamingSong)
+        }
+        val finalSong = song ?: return false
+
+        // A process may exit after publishing the complete audio but before its index.
+        // Repair the metadata without downloading again or deleting that existing audio.
+        val existingFile = getDownloadFile(songId)
+        if (existingFile.isFile && existingFile.length() > 0) {
+            currentCoroutineContext().ensureActive()
+            return registerCompletedDownload(finalSong.copy(
+                streamingUrl = Uri.fromFile(existingFile).toString()
+            ))
+        }
+
         val bitrate = desiredBitrateKbps()
         val primaryDownloadUrl = when (serviceId) {
             StreamingServiceId.SUBSONIC -> subsonicClient.buildDownloadUrl(providerId, format = "raw")
@@ -1141,17 +1172,7 @@ class StreamingMusicRepositoryImpl(
             StreamingServiceId.JELLYFIN -> jellyfinClient.buildStreamUrl(providerId, bitrate)
             else -> null
         }
-        val targetUrl = primaryDownloadUrl ?: fallbackStreamUrl ?: return@withContext false
-
-        var song = songCache[songId]
-            ?: songsFlow.value.filterIsInstance<StreamingSong>().firstOrNull { it.id == songId }
-            ?: likedSongsFlow.value.firstOrNull { it.id == songId }
-            ?: downloadedSongsMap[songId]
-
-        if (song == null) {
-            song = (getSongById(songId) as? StreamingSong)
-        }
-        val finalSong = song ?: return@withContext false
+        val targetUrl = primaryDownloadUrl ?: fallbackStreamUrl ?: return false
 
         val client = UserTrustManager.buildUserTrustingHttpClientBuilder()
             .connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
@@ -1171,8 +1192,8 @@ class StreamingMusicRepositoryImpl(
             return reqBuilder.build()
         }
 
-        var downloadedFile: java.io.File? = null
-        try {
+        var committedFile: java.io.File? = null
+        return try {
             var response = client.newCall(buildRequest(targetUrl)).execute()
             if (!response.isSuccessful && primaryDownloadUrl != null && fallbackStreamUrl != null && targetUrl != fallbackStreamUrl) {
                 response.close()
@@ -1181,21 +1202,22 @@ class StreamingMusicRepositoryImpl(
 
             if (!response.isSuccessful) {
                 response.close()
-                return@withContext false
+                return false
             }
 
             val ext = extractExtension(response.header("Content-Disposition"), response.header("Content-Type"))
             val file = getDownloadFile(songId, ext)
-            downloadedFile = file
 
+            val operationContext = currentCoroutineContext()
             response.use { resp ->
                 val body = resp.body
                 body.byteStream().use { inputStream ->
-                    file.outputStream().use { outputStream ->
-                        inputStream.copyTo(outputStream)
+                    CompleteDownloadWriter.write(file, inputStream, body.contentLength()) {
+                        operationContext.ensureActive()
                     }
                 }
             }
+            committedFile = file
             
             // 4. Download and cache the artwork if present and not a local file
             var localArtworkPath: String? = null
@@ -1228,8 +1250,8 @@ class StreamingMusicRepositoryImpl(
                     client.newCall(artRequest).execute().use { responseArt ->
                         if (responseArt.isSuccessful) {
                             responseArt.body.byteStream().use { artInput ->
-                                albumArtFile.outputStream().use { artOutput ->
-                                    artInput.copyTo(artOutput)
+                                CompleteDownloadWriter.write(albumArtFile, artInput, responseArt.body.contentLength()) {
+                                    operationContext.ensureActive()
                                 }
                             }
                             if (albumArtFile.exists() && albumArtFile.length() > 0) {
@@ -1243,7 +1265,7 @@ class StreamingMusicRepositoryImpl(
             }
 
             if (localArtworkPath == null) {
-                val existingLocalArt = downloadedSongsMap.values.firstOrNull {
+                val existingLocalArt = downloadedSongsSnapshot().firstOrNull {
                     (it.albumId == finalSong.albumId || it.album.equals(finalSong.album, ignoreCase = true)) &&
                     it.artworkUri?.startsWith("file:") == true
                 }?.artworkUri
@@ -1259,26 +1281,28 @@ class StreamingMusicRepositoryImpl(
                 artworkUri = localArtworkPath ?: finalSong.artworkUri
             )
             
-            downloadedSongsMap[songId] = downloadedSong
-            saveDownloadedSongsIndex()
+            if (!registerCompletedDownload(downloadedSong)) {
+                throw java.io.IOException("Could not persist completed download")
+            }
+            committedFile = null
             true
         } catch (e: Exception) {
             Log.e("StreamingMusicRepo", "Error downloading song $songId", e)
-            downloadedFile?.let { if (it.exists()) it.delete() }
+            committedFile?.let { if (it.exists()) it.delete() }
+            if (e is kotlinx.coroutines.CancellationException) throw e
             false
         }
     }
 
     override suspend fun removeDownload(songId: String): Boolean = withContext(Dispatchers.IO) {
-        val file = getDownloadFile(songId)
-        val deletedFile = if (file.exists()) file.delete() else true
+        downloadLock(songId).withLock { removeDownloadLocked(songId) }
+    }
 
+    private fun removeDownloadLocked(songId: String): Boolean {
         val safeSongId = songId.replace(":", "_").replace("/", "_").replace("\\", "_")
-        for (candidateExt in audioExtensions) {
+        for (candidateExt in DownloadFiles.AUDIO_EXTENSIONS) {
             val candidate = java.io.File(downloadDirectory, "$safeSongId$candidateExt")
-            if (candidate.exists()) {
-                candidate.delete()
-            }
+            if (candidate.exists() && !candidate.delete()) return false
         }
         
         // Delete song specific artwork if exists
@@ -1289,11 +1313,14 @@ class StreamingMusicRepositoryImpl(
         
         val removedSong = downloadedSongsMap.remove(songId)
         if (removedSong != null) {
-            saveDownloadedSongsIndex()
+            if (!saveDownloadedSongsIndex()) {
+                downloadedSongsFlow.value = downloadedSongsSnapshot()
+                return false
+            }
 
             val safeAlbumKey = (removedSong.albumId ?: "${removedSong.artist}_${removedSong.album}")
                 .replace(":", "_").replace("/", "_").replace("\\", "_").replace(" ", "_").lowercase()
-            val anyRemainingInAlbum = downloadedSongsMap.values.any { other ->
+            val anyRemainingInAlbum = downloadedSongsSnapshot().any { other ->
                 val otherAlbumKey = (other.albumId ?: "${other.artist}_${other.album}")
                     .replace(":", "_").replace("/", "_").replace("\\", "_").replace(" ", "_").lowercase()
                 otherAlbumKey == safeAlbumKey
@@ -1306,19 +1333,19 @@ class StreamingMusicRepositoryImpl(
             }
         }
         
-        deletedFile || (removedSong != null)
+        return true
     }
 
     override suspend fun isDownloaded(songId: String): Boolean = withContext(Dispatchers.IO) {
         val file = getDownloadFile(songId)
-        (file.exists() && file.length() > 0) || downloadedSongsMap.containsKey(songId)
+        file.isFile && file.length() > 0
     }
 
     override fun getDownloadedSongs(): Flow<List<StreamingSong>> = downloadedSongsFlow.asStateFlow()
 
     override suspend fun getRandomSongs(limit: Int): List<StreamingSong> {
         if (appSettings.offlineMode.value) {
-            return downloadedSongsMap.values.shuffled().take(limit.coerceAtLeast(1))
+            return downloadedSongsSnapshot().shuffled().take(limit.coerceAtLeast(1))
         }
         val serviceId = activeServiceId()
         if (!isServiceConnected(serviceId)) {
@@ -1356,7 +1383,7 @@ class StreamingMusicRepositoryImpl(
         }
 
         // Offline / Failure Fallback:
-        return deriveAlbumsFromSongs(downloadedSongsMap.values.toList(), limit)
+        return deriveAlbumsFromSongs(downloadedSongsSnapshot().toList(), limit)
     }
 
     private suspend fun enrichAlbumsWithTrackCounts(
@@ -1394,7 +1421,7 @@ class StreamingMusicRepositoryImpl(
 
     override suspend fun searchSongs(query: String): List<PlayableItem> {
         if (appSettings.offlineMode.value) {
-            val results = downloadedSongsMap.values.filter {
+            val results = downloadedSongsSnapshot().filter {
                 it.title.contains(query, ignoreCase = true) ||
                 it.artist.contains(query, ignoreCase = true) ||
                 it.album.contains(query, ignoreCase = true)
@@ -1423,7 +1450,7 @@ class StreamingMusicRepositoryImpl(
 
     override suspend fun searchAlbums(query: String): List<AlbumItem> {
         if (appSettings.offlineMode.value) {
-            return deriveAlbumsFromSongs(downloadedSongsMap.values.toList(), SEARCH_LIMIT).filter {
+            return deriveAlbumsFromSongs(downloadedSongsSnapshot().toList(), SEARCH_LIMIT).filter {
                 it.title.contains(query, ignoreCase = true) ||
                 it.artist.contains(query, ignoreCase = true)
             }
@@ -1526,7 +1553,7 @@ class StreamingMusicRepositoryImpl(
         onProgress: ((current: Int, total: Int, songsCount: Int) -> Unit)?
     ): List<StreamingSong> {
         if (appSettings.offlineMode.value) {
-            val downloadedList = downloadedSongsMap.values.toList()
+            val downloadedList = downloadedSongsSnapshot().toList()
             replaceCatalog(downloadedList)
             return downloadedList
         }
@@ -1697,7 +1724,7 @@ class StreamingMusicRepositoryImpl(
         }
 
         // Offline / Failure Fallback:
-        val derived = deriveAlbumsFromSongs(downloadedSongsMap.values.toList(), 100)
+        val derived = deriveAlbumsFromSongs(downloadedSongsSnapshot().toList(), 100)
         derived.firstOrNull { it.id == id }?.let { return it }
         
         return derived.firstOrNull { derivedAlbum ->
@@ -1716,7 +1743,7 @@ class StreamingMusicRepositoryImpl(
 
         if (!isOnline) {
             if (artistName.isBlank()) return null
-            val derivedArtists = buildArtistItems(activeServiceId(), downloadedSongsMap.values.toList())
+            val derivedArtists = buildArtistItems(activeServiceId(), downloadedSongsSnapshot().toList())
             return derivedArtists.firstOrNull { it.id == id }
                 ?: derivedArtists.firstOrNull { it.name.equals(artistName, ignoreCase = true) }
         }
@@ -2109,7 +2136,7 @@ class StreamingMusicRepositoryImpl(
         if (providerArtists.isEmpty()) return emptyList()
         // Snapshot the shared caches on the caller's thread; they are not thread-safe.
         val candidateSongs = songsFlow.value.filterIsInstance<StreamingSong>() +
-            songCache.values.toList() + downloadedSongsMap.values.toList()
+            songCache.values.toList() + downloadedSongsSnapshot().toList()
         val separatorEnabled = appSettings.artistSeparatorEnabled.value
         val separatorDelimiters = appSettings.artistSeparatorDelimiters.value
             .ifBlank { AppSettings.DEFAULT_ARTIST_SEPARATOR_DELIMITERS }
@@ -2166,7 +2193,7 @@ class StreamingMusicRepositoryImpl(
             return emptyList()
         }
 
-        return (songsFlow.value.filterIsInstance<StreamingSong>() + songCache.values + downloadedSongsMap.values)
+        return (songsFlow.value.filterIsInstance<StreamingSong>() + songCache.values + downloadedSongsSnapshot())
             .asSequence()
             .filter { song ->
                 if (!song.artist.contains(artistName, ignoreCase = true)) {

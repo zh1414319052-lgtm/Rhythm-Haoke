@@ -163,6 +163,7 @@ fun MaterialMiniPlayer(
     val miniPlayerShowArtwork by appSettings.miniPlayerShowArtwork.collectAsState()
     val miniPlayerArtworkSize by appSettings.miniPlayerArtworkSize.collectAsState()
     val miniPlayerCornerRadius by appSettings.miniPlayerCornerRadius.collectAsState()
+    val expressiveShapes by appSettings.expressiveShapesEnabled.collectAsState()
     val miniPlayerShowTime by appSettings.miniPlayerShowTime.collectAsState()
     
     // Gesture settings
@@ -307,7 +308,7 @@ fun MaterialMiniPlayer(
                     onPlayerClick()
                 }
             },
-            shape = ExpressiveShapes.Large, // Expressive organic shape
+            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
                 contentColor = MaterialTheme.colorScheme.onSurface
@@ -566,8 +567,8 @@ fun MaterialMiniPlayer(
 
         Box {
             Column {
-                // Enhanced drag handle indicator with better visual feedback
-                Box(
+                // Keep the optional gesture hint with the expressive style.
+                if (expressiveShapes) Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp, bottom = 4.dp),
@@ -599,7 +600,7 @@ fun MaterialMiniPlayer(
                         progressColor = MaterialTheme.colorScheme.primary,
                         trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
                         isPlaying = isPlaying,
-                        height = 4.dp,
+                        height = 2.dp,
                         waveAmplitudeWhenPlaying = 3.dp,
                         waveLength = 30.dp // Shorter wavelength = more waves for MiniPlayer
                     )
@@ -782,7 +783,7 @@ fun MaterialMiniPlayer(
                             .fillMaxWidth()
                             .padding(
                                 horizontal = if (isCompactHeight) 12.dp else 20.dp,
-                                vertical = if (isCompactHeight) 6.dp else 10.dp
+                                vertical = if (isCompactHeight) 6.dp else 8.dp
                             ),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = spacedBy(if (isCompactHeight) 8.dp else 16.dp)
@@ -869,7 +870,7 @@ fun MaterialMiniPlayer(
                                     text = song.title,
                                     style = MaterialTheme.typography.titleMedium.copy(
                                         fontWeight = FontWeight.SemiBold,
-                                        fontSize = if (isCompactHeight) 13.sp else 16.sp
+                                        fontSize = if (isCompactHeight) 13.sp else 14.sp
                                     ),
                                     gradientEdgeColor = MaterialTheme.colorScheme.surfaceContainer,
                                     enabled = true
@@ -879,7 +880,7 @@ fun MaterialMiniPlayer(
                                     text = context.getString(R.string.miniplayer_no_song),
                                     style = MaterialTheme.typography.titleMedium.copy(
                                         fontWeight = FontWeight.SemiBold,
-                                        fontSize = if (isCompactHeight) 13.sp else 16.sp
+                                        fontSize = if (isCompactHeight) 13.sp else 14.sp
                                     ),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -897,7 +898,7 @@ fun MaterialMiniPlayer(
                                         text = song.artist,
                                         style = MaterialTheme.typography.bodyMedium.copy(
                                             fontWeight = FontWeight.Medium,
-                                            fontSize = if (isCompactHeight) 11.sp else 13.sp
+                                            fontSize = if (isCompactHeight) 11.sp else 12.sp
                                         ),
                                         gradientEdgeColor = MaterialTheme.colorScheme.surfaceContainer,
                                         modifier = Modifier.weight(1f, fill = false),
@@ -908,7 +909,7 @@ fun MaterialMiniPlayer(
                                         text = "",
                                         style = MaterialTheme.typography.bodyMedium.copy(
                                             fontWeight = FontWeight.Medium,
-                                            fontSize = if (isCompactHeight) 11.sp else 13.sp
+                                            fontSize = if (isCompactHeight) 11.sp else 12.sp
                                         ),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1,
@@ -963,7 +964,7 @@ fun MaterialMiniPlayer(
                                     )
                                     onPlayPause()
                                 },
-                                size = if (isCompactHeight) 36.dp else 44.dp,
+                                size = 48.dp,
                                 isMediaLoading = isMediaLoading
                             )
 

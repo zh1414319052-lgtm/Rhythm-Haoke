@@ -5,6 +5,8 @@
 
 package chromahub.rhythm.app.shared.presentation.navigation
 
+import chromahub.rhythm.app.ui.theme.StudioDesign
+
 import chromahub.rhythm.app.shared.presentation.components.icons.RhythmIcons
 import chromahub.rhythm.app.shared.presentation.components.icons.MaterialSymbolIcon
 import chromahub.rhythm.app.shared.presentation.components.icons.Icon
@@ -175,13 +177,13 @@ fun RhythmNavigation(
             startDestination = "main",
             modifier = Modifier.fillMaxSize(),
             predictivePopEnterTransition = {
-                fadeIn(animationSpec = tween(300))
+                fadeIn(animationSpec = tween(StudioDesign.navigationMillis))
             },
             predictivePopExitTransition = {
-                fadeOut(animationSpec = tween(300)) +
+                fadeOut(animationSpec = tween(StudioDesign.navigationMillis)) +
                     slideOutVertically(
                         targetOffsetY = { it / 4 },
-                        animationSpec = tween(350, easing = EaseInOutQuart)
+                        animationSpec = tween(StudioDesign.navigationMillis, easing = EaseInOutQuart)
                     )
             }
         ) {
@@ -191,15 +193,15 @@ fun RhythmNavigation(
                     modifier = Modifier.fillMaxSize(),
                     transitionSpec = {
                         fadeIn(
-                            animationSpec = tween(400)
+                            animationSpec = tween(StudioDesign.navigationMillis)
                         ) + slideInHorizontally(
                             initialOffsetX = { if (targetState == "STREAMING") it else -it },
-                            animationSpec = tween(500, easing = EaseInOutQuart)
+                            animationSpec = tween(StudioDesign.navigationMillis, easing = EaseInOutQuart)
                         ) togetherWith fadeOut(
-                            animationSpec = tween(400)
+                            animationSpec = tween(StudioDesign.navigationMillis)
                         ) + slideOutHorizontally(
                             targetOffsetX = { if (targetState == "STREAMING") -it else it },
-                            animationSpec = tween(500, easing = EaseInOutQuart)
+                            animationSpec = tween(StudioDesign.navigationMillis, easing = EaseInOutQuart)
                         )
                     },
                     label = "appModeTransition"
@@ -232,20 +234,20 @@ fun RhythmNavigation(
             composable(
                 route = "settings",
                 enterTransition = {
-                    fadeIn(animationSpec = tween(300)) +
+                    fadeIn(animationSpec = tween(StudioDesign.navigationMillis)) +
                         slideInVertically(
                             initialOffsetY = { it / 4 },
-                            animationSpec = tween(350, easing = EaseInOutQuart)
+                            animationSpec = tween(StudioDesign.navigationMillis, easing = EaseInOutQuart)
                         )
                 },
                 exitTransition = {
-                    fadeOut(animationSpec = tween(300))
+                    fadeOut(animationSpec = tween(StudioDesign.navigationMillis))
                 },
                 popExitTransition = {
-                    fadeOut(animationSpec = tween(300)) +
+                    fadeOut(animationSpec = tween(StudioDesign.navigationMillis)) +
                         slideOutVertically(
                             targetOffsetY = { it / 4 },
-                            animationSpec = tween(350, easing = EaseInOutQuart)
+                            animationSpec = tween(StudioDesign.navigationMillis, easing = EaseInOutQuart)
                         )
                 }
             ) {

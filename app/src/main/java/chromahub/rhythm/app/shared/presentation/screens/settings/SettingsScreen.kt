@@ -257,7 +257,7 @@ fun SettingsScreen(
 
     CollapsibleHeaderScreen(
         title = context.getString(R.string.settings_title),
-        showBackButton = !isTablet,
+        showBackButton = false,
         onBackClick = {
             if (isSearchActive) {
                 searchQuery = ""
@@ -273,7 +273,7 @@ fun SettingsScreen(
                 query = searchQuery,
                 onQueryChange = { searchQuery = it },
                 modifier = Modifier
-                    .padding(horizontal = if (isTablet) 32.dp else 24.dp)
+                    .padding(horizontal = if (isTablet) 32.dp else 20.dp)
                     .padding(top = 14.dp, bottom = 8.dp)
             )
         }
@@ -470,7 +470,7 @@ fun SettingsScreen(
                 },
                 modifier = modifier
                     .fillMaxSize()
-                    .padding(horizontal = if (isTablet) 32.dp else 24.dp)
+                    .padding(horizontal = if (isTablet) 32.dp else 20.dp)
             )
         } else {
             // Main settings list
@@ -482,7 +482,7 @@ fun SettingsScreen(
                     ),
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = if (isTablet) 32.dp else 24.dp)
+                        .padding(horizontal = if (isTablet) 32.dp else 20.dp)
                 ) {
                     if (showSettingsSuggestions) {
                         item(key = "settings_suggestions") {

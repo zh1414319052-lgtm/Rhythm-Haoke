@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="haoke_update_title">浩科版更新</string>
+    <string name="haoke_update_back">返回</string>
+    <string name="haoke_update_check">检查浩科版更新</string>
+    <string name="haoke_update_checking">正在检查…</string>
+    <string name="haoke_update_edition">节拍音乐播放器 · 浩科优化版</string>
+    <string name="haoke_update_current">当前没有更高版本的兼容更新。</string>
+    <string name="haoke_update_incompatible">发现更新，但不适用于本机系统或架构。</string>
+    <string name="haoke_update_failed">暂时无法验证更新，请稍后重试。</string>
+    <string name="haoke_update_automatic">在首页自动检查更新</string>
+    <string name="haoke_update_privacy">自动检查仅在前台首页空闲时进行；也可在此手动检查。播放、编辑、弹窗或后台运行时暂停自动检查。请求不包含账号、曲库或设备标识；服务器仍会收到普通网络连接信息。关闭应用后不会即时接收通知。</string>
+    <string name="haoke_update_website">打开浩科工具站</string>
+    <string name="haoke_update_attribution">基于 Anjishnu Nandi / cromaguy 的 Rhythm，GPL-3.0-or-later。浩科版使用独立签名，可与原版并存。</string>
+    <string name="haoke_update_available">浩科版更新 · %1$s</string>
+    <string name="haoke_update_browser_hint">在浏览器查看此版本说明及下载入口，安装由你确认。</string>
+    <string name="haoke_update_view">查看更新</string>
+    <string name="haoke_update_ignore">忽略此版本</string>
+    <string name="haoke_update_later">稍后提醒</string>
+</resources>

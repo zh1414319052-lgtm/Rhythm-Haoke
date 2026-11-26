@@ -140,8 +140,8 @@ class RhythmLyricsWidget : GlanceAppWidget() {
     private fun PlayPauseButton(
         modifier: GlanceModifier = GlanceModifier,
         isPlaying: Boolean,
-        iconColor: ColorProvider = GlanceTheme.colors.onPrimary,
-        backgroundColor: ColorProvider = GlanceTheme.colors.primary,
+        iconColor: ColorProvider = StudioWidgetColors.onPrimary,
+        backgroundColor: ColorProvider = StudioWidgetColors.primary,
         iconSize: androidx.compose.ui.unit.Dp = 24.dp,
         cornerRadius: androidx.compose.ui.unit.Dp = 24.dp
     ) {
@@ -164,8 +164,8 @@ class RhythmLyricsWidget : GlanceAppWidget() {
     @Composable
     private fun NextButton(
         modifier: GlanceModifier = GlanceModifier,
-        iconColor: ColorProvider = GlanceTheme.colors.onTertiary,
-        backgroundColor: ColorProvider = GlanceTheme.colors.tertiary,
+        iconColor: ColorProvider = StudioWidgetColors.onTertiary,
+        backgroundColor: ColorProvider = StudioWidgetColors.tertiary,
         iconSize: androidx.compose.ui.unit.Dp = 24.dp,
         cornerRadius: androidx.compose.ui.unit.Dp = 24.dp
     ) {
@@ -188,8 +188,8 @@ class RhythmLyricsWidget : GlanceAppWidget() {
     @Composable
     private fun PreviousButton(
         modifier: GlanceModifier = GlanceModifier,
-        iconColor: ColorProvider = GlanceTheme.colors.onTertiary,
-        backgroundColor: ColorProvider = GlanceTheme.colors.tertiary,
+        iconColor: ColorProvider = StudioWidgetColors.onTertiary,
+        backgroundColor: ColorProvider = StudioWidgetColors.tertiary,
         iconSize: androidx.compose.ui.unit.Dp = 24.dp,
         cornerRadius: androidx.compose.ui.unit.Dp = 24.dp
     ) {
@@ -229,7 +229,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
             modifier = GlanceModifier
                 .fillMaxSize()
                 .cornerRadius(28.dp)
-                .background(GlanceTheme.colors.widgetBackground)
+                .background(StudioWidgetColors.widgetBackground)
         ) {
 
             // Main content container utilizing the full widget width
@@ -248,7 +248,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                         provider = ImageProvider(R.drawable.ic_notification),
                         contentDescription = LocalContext.current.getString(R.string.app_name),
                         modifier = GlanceModifier.size(14.dp),
-                        colorFilter = ColorFilter.tint(GlanceTheme.colors.primary)
+                        colorFilter = ColorFilter.tint(StudioWidgetColors.primary)
                     )
                     Spacer(GlanceModifier.width(5.dp))
                     Text(
@@ -256,7 +256,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                         style = TextStyle(
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = GlanceTheme.colors.primary
+                            color = StudioWidgetColors.primary
                         ),
                         maxLines = 1
                     )
@@ -271,7 +271,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                         style = TextStyle(
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = GlanceTheme.colors.onSurface
+                            color = StudioWidgetColors.onSurface
                         ),
                         maxLines = 1
                     )
@@ -280,7 +280,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                             text = artistName,
                             style = TextStyle(
                                 fontSize = 13.sp,
-                                color = GlanceTheme.colors.onSurfaceVariant
+                                color = StudioWidgetColors.onSurfaceVariant
                             ),
                             maxLines = 1
                         )
@@ -304,7 +304,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                                     text = prevLine,
                                     style = TextStyle(
                                         fontSize = 12.sp,
-                                        color = GlanceTheme.colors.onSurfaceVariant
+                                        color = StudioWidgetColors.onSurfaceVariant
                                     ),
                                     maxLines = 1,
                                     modifier = GlanceModifier.padding(vertical = 1.dp)
@@ -316,7 +316,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                                     style = TextStyle(
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = GlanceTheme.colors.primary
+                                        color = StudioWidgetColors.primary
                                     ),
                                     maxLines = if (isCompact) 1 else 2,
                                     modifier = GlanceModifier.padding(vertical = 2.dp)
@@ -327,7 +327,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                                     style = TextStyle(
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = GlanceTheme.colors.primary
+                                        color = StudioWidgetColors.primary
                                     ),
                                     maxLines = 1
                                 )
@@ -337,7 +337,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                                     text = nextLine,
                                     style = TextStyle(
                                         fontSize = 12.sp,
-                                        color = GlanceTheme.colors.onSurfaceVariant
+                                        color = StudioWidgetColors.onSurfaceVariant
                                     ),
                                     maxLines = 1,
                                     modifier = GlanceModifier.padding(vertical = 1.dp)
@@ -348,7 +348,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                                 text = LocalContext.current.getString(R.string.rhythmlyricswidget_no_lyrics_available),
                                 style = TextStyle(
                                     fontSize = 12.sp,
-                                    color = GlanceTheme.colors.onSurfaceVariant
+                                    color = StudioWidgetColors.onSurfaceVariant
                                 ),
                                 maxLines = 1
                             )
@@ -359,7 +359,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                             style = TextStyle(
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = GlanceTheme.colors.onSurfaceVariant
+                                color = StudioWidgetColors.onSurfaceVariant
                             ),
                             maxLines = 1
                         )
@@ -368,7 +368,7 @@ class RhythmLyricsWidget : GlanceAppWidget() {
                             text = LocalContext.current.getString(R.string.rhythmlyricswidget_open_to_play),
                             style = TextStyle(
                                 fontSize = 11.sp,
-                                color = GlanceTheme.colors.onSurfaceVariant
+                                color = StudioWidgetColors.onSurfaceVariant
                                 ),
                                 maxLines = 1
                             )

@@ -296,7 +296,7 @@ fun OnboardingScreen(
         }
         list.add(OnboardingStep.WIDGETS)
         list.add(OnboardingStep.INTEGRATIONS)
-        list.add(OnboardingStep.UPDATER)
+        if (!chromahub.rhythm.app.BuildConfig.HAOKE_EDITION) list.add(OnboardingStep.UPDATER)
         if (appMode != "STREAMING") {
             list.add(OnboardingStep.BACKUP_RESTORE)
         }
@@ -1159,141 +1159,67 @@ fun EnhancedWelcomeContent(
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
-    var showLanguageSwitcher by remember { mutableStateOf(false) }
-
-    val useSystemTheme by themeViewModel.useSystemTheme.collectAsState()
     val darkMode by themeViewModel.darkMode.collectAsState()
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primary),
-        contentAlignment = Alignment.Center
-    ) {
-        // Draw rotating background cookies
-        RotatingBackgroundCookies(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.08f))
-
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .then(if (isTablet) Modifier.width(contentMaxWidth) else Modifier.fillMaxWidth())
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(horizontal = if (isTablet) 48.dp else 24.dp, vertical = 24.dp),
-            contentAlignment = Alignment.Center
+    var showLanguageSwitcher by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.Center) {
+        Column(
+            modifier = Modifier.fillMaxHeight()
+                .then(if (isTablet) Modifier.widthIn(max = contentMaxWidth) else Modifier.fillMaxWidth())
+                .statusBarsPadding().navigationBarsPadding().padding(20.dp)
         ) {
-            // Welcome to & Rhythm centered vertically
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = stringResource(R.string.onboarding_welcome_to),
-                    style = MaterialTheme.typography.displayMedium.copy(
-                        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = if (isTablet) 48.sp else 38.sp
-                    ),
-                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.displayLarge.copy(
-                        fontSize = if (isTablet) 72.sp else 56.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = (-1.5).sp
-                    ),
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    textAlign = TextAlign.Center
-                )
-            }
-
-            // Bottom row of three pill-shaped actions
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Left Action: Vertically elongated Pill for Light/Dark Mode toggle
-                Box(
-                    modifier = Modifier
-                        .size(width = 68.dp, height = 80.dp)
-                        .clip(RoundedCornerShape(34.dp)) // pill shape
-                        .background(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.15f))
-                        .clickable {
-                            HapticUtils.performHapticFeedback(context, haptic, HapticType.HEAVY)
-                            themeViewModel.setUseSystemTheme(false)
-                            themeViewModel.setDarkMode(!darkMode)
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = if (darkMode) MaterialSymbolIcon("light_mode") else MaterialSymbolIcon("dark_mode"),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(24.dp)
-                    )
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("Rhythm", style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f))
+                IconButton(onClick = {
+                    themeViewModel.setUseSystemTheme(false)
+                    themeViewModel.setDarkMode(!darkMode)
+                }) {
+                    Icon(imageVector = MaterialSymbolIcon(if (darkMode) "light_mode" else "dark_mode"),
+                        contentDescription = stringResource(R.string.studio_toggle_theme),
+                        tint = MaterialTheme.colorScheme.primary)
                 }
-
-                // Middle Action: Large pill-shaped "Get started" button
-                Button(
-                    onClick = {
-                        HapticUtils.performHapticFeedback(context, haptic, HapticType.HEAVY)
-                        onNextStep()
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(80.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.onPrimary,
-                        contentColor = MaterialTheme.colorScheme.primary
-                    ),
-                    shape = RoundedCornerShape(40.dp),
-                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
-                ) {
-                    Text(
-                        text = context.getString(R.string.onboarding_get_started),
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp
-                        )
-                    )
-                }
-
-                // Right Action: Vertically elongated Pill for Language Switcher
-                Box(
-                    modifier = Modifier
-                        .size(width = 68.dp, height = 80.dp)
-                        .clip(RoundedCornerShape(34.dp)) // pill shape
-                        .background(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.15f))
-                        .clickable {
-                            HapticUtils.performHapticFeedback(context, haptic, HapticType.HEAVY)
-                            showLanguageSwitcher = true
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = RhythmIcons.Language,
+                IconButton(onClick = { showLanguageSwitcher = true }) {
+                    Icon(imageVector = RhythmIcons.Language,
                         contentDescription = stringResource(R.string.cd_change_language),
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(24.dp)
-                    )
+                        tint = MaterialTheme.colorScheme.primary)
                 }
             }
-
-            if (showLanguageSwitcher) {
-                LanguageSwitcherBottomSheet(
-                    onDismiss = { showLanguageSwitcher = false }
-                )
+            Column(
+                modifier = Modifier.weight(1f).fillMaxWidth()
+                    .verticalScroll(rememberScrollState()).padding(vertical = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(stringResource(R.string.studio_welcome_title),
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontSize = if (isTablet) 36.sp else 28.sp,
+                        lineHeight = if (isTablet) 48.sp else 40.sp,
+                        fontWeight = FontWeight.SemiBold),
+                    textAlign = TextAlign.Center)
+                Spacer(Modifier.height(28.dp))
+                Image(painter = painterResource(R.drawable.studio_welcome_art),
+                    contentDescription = null,
+                    modifier = Modifier.size(if (isTablet) 240.dp else 200.dp)
+                        .clip(RoundedCornerShape(20.dp)))
+                Spacer(Modifier.height(24.dp))
+                Text(stringResource(R.string.studio_welcome_description),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center)
+            }
+            Button(onClick = {
+                HapticUtils.performHapticFeedback(context, haptic, HapticType.LIGHT)
+                onNextStep()
+            }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(24.dp)) {
+                Text(stringResource(R.string.onboarding_get_started),
+                    style = MaterialTheme.typography.titleMedium)
             }
         }
     }
+    if (showLanguageSwitcher) LanguageSwitcherBottomSheet(onDismiss = { showLanguageSwitcher = false })
 }
 
 @Composable
@@ -8462,6 +8388,7 @@ private fun ThemingCustomizationSection(
 
     val fontOptions = remember(context) {
         listOf(
+            FontOption("Noto Sans SC", "Noto Sans SC", context.getString(R.string.studio_font_desc)),
             FontOption("Geom", "Geom", context.getString(R.string.font_geom_desc)),
             FontOption("System", context.getString(R.string.font_system_title), context.getString(R.string.font_system_desc)),
             FontOption("Slate", "Slate", context.getString(R.string.font_slate_desc)),

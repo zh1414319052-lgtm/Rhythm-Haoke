@@ -139,9 +139,11 @@ class RhythmCookieWidget : GlanceAppWidget() {
     private fun GridWidgetContent(data: WidgetData) {
         val glanceContext = LocalContext.current
         val uiMode = glanceContext.resources.configuration.uiMode
+        val expressive = chromahub.rhythm.app.shared.data.model.AppSettings.getInstance(glanceContext).expressiveShapesEnabled.value
+        val coverShape = if (expressive) MaterialShapes.Cookie12Sided else MaterialShapes.Square
 
-        val cookieBitmap = remember(uiMode) {
-            GlanceShapeBitmaps.create(glanceContext, 120, MaterialShapes.Cookie12Sided)
+        val cookieBitmap = remember(uiMode, expressive) {
+            GlanceShapeBitmaps.create(glanceContext, 120, coverShape)
         }
         val sunnyBitmap = remember(uiMode) {
             GlanceShapeBitmaps.create(glanceContext, 80, MaterialShapes.Sunny)
@@ -156,9 +158,9 @@ class RhythmCookieWidget : GlanceAppWidget() {
         // Album art clipped into the main cookie background, generated at a resolution
         // matching the widget size so it stays crisp even on large widgets.
         val cookieArtSizeDp = (120 * scaleFactor).toInt().coerceAtLeast(120)
-        val cookieArtBitmap = remember(data.preloadedBitmap, uiMode, cookieArtSizeDp) {
+        val cookieArtBitmap = remember(data.preloadedBitmap, uiMode, cookieArtSizeDp, expressive) {
             data.preloadedBitmap?.let {
-                GlanceShapeBitmaps.create(glanceContext, cookieArtSizeDp, MaterialShapes.Cookie12Sided, sourceBitmap = it)
+                GlanceShapeBitmaps.create(glanceContext, cookieArtSizeDp, coverShape, sourceBitmap = it)
             }
         }
 
@@ -178,7 +180,7 @@ class RhythmCookieWidget : GlanceAppWidget() {
 
         Box(
             modifier = GlanceModifier.fillMaxSize()
-                .cornerRadius(100.dp)
+                .cornerRadius(if (expressive) 100.dp else 20.dp)
                 .clickable(actionStartActivity<MainActivity>()),
             contentAlignment = Alignment.Center
         ) {
@@ -198,7 +200,7 @@ class RhythmCookieWidget : GlanceAppWidget() {
                         provider = ImageProvider(cookieBitmap),
                         contentDescription = null,
                         modifier = GlanceModifier.fillMaxSize(),
-                        colorFilter = ColorFilter.tint(GlanceTheme.colors.widgetBackground)
+                        colorFilter = ColorFilter.tint(StudioWidgetColors.widgetBackground)
                     )
                     Box(
                         modifier = GlanceModifier.fillMaxSize(),
@@ -210,7 +212,7 @@ class RhythmCookieWidget : GlanceAppWidget() {
                             contentDescription = LocalContext.current.getString(R.string.rhythmcookiewidget_rhythm_logo),
                             modifier = GlanceModifier.size(logoSize),
                             contentScale = ContentScale.Fit,
-                            colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimaryContainer)
+                            colorFilter = ColorFilter.tint(StudioWidgetColors.onSurfaceVariant)
                         )
                     }
                 }
@@ -232,7 +234,7 @@ class RhythmCookieWidget : GlanceAppWidget() {
                             provider = ImageProvider(sunnyBitmap),
                             contentDescription = null,
                             modifier = GlanceModifier.fillMaxSize(),
-                            colorFilter = ColorFilter.tint(GlanceTheme.colors.primary)
+                            colorFilter = ColorFilter.tint(StudioWidgetColors.primary)
                         )
                         Image(
                             provider = ImageProvider(
@@ -240,7 +242,7 @@ class RhythmCookieWidget : GlanceAppWidget() {
                             ),
                             contentDescription = if (data.isPlaying) "Pause" else "Play",
                             modifier = GlanceModifier.size(playIconSize),
-                            colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimary)
+                            colorFilter = ColorFilter.tint(StudioWidgetColors.onPrimary)
                         )
                     }
                 }
@@ -374,13 +376,13 @@ private fun CornerActionBadge(
                     provider = ImageProvider(circleBitmap),
                     contentDescription = null,
                     modifier = GlanceModifier.fillMaxSize(),
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.tertiary)
+                    colorFilter = ColorFilter.tint(StudioWidgetColors.tertiary)
                 )
                 Image(
                     provider = provider,
                     contentDescription = if (isPrevious) "Previous" else "Next",
                     modifier = iconModifier,
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.onTertiary)
+                    colorFilter = ColorFilter.tint(StudioWidgetColors.onTertiary)
                 )
             }
         }
@@ -396,7 +398,7 @@ private fun CornerActionBadge(
                     contentDescription = null,
                     modifier = GlanceModifier.fillMaxSize(),
                     colorFilter = ColorFilter.tint(
-                        if (isShuffle) GlanceTheme.colors.primary else GlanceTheme.colors.tertiary
+                        if (isShuffle) StudioWidgetColors.primary else StudioWidgetColors.tertiary
                     )
                 )
                 Image(
@@ -404,7 +406,7 @@ private fun CornerActionBadge(
                     contentDescription = LocalContext.current.getString(R.string.widget_cookie_action_shuffle),
                     modifier = iconModifier,
                     colorFilter = ColorFilter.tint(
-                        if (isShuffle) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onTertiary
+                        if (isShuffle) StudioWidgetColors.onPrimary else StudioWidgetColors.onTertiary
                     )
                 )
             }
@@ -426,7 +428,7 @@ private fun CornerActionBadge(
                     contentDescription = null,
                     modifier = GlanceModifier.fillMaxSize(),
                     colorFilter = ColorFilter.tint(
-                        if (isRepeatActive) GlanceTheme.colors.primary else GlanceTheme.colors.tertiary
+                        if (isRepeatActive) StudioWidgetColors.primary else StudioWidgetColors.tertiary
                     )
                 )
                 Image(
@@ -434,7 +436,7 @@ private fun CornerActionBadge(
                     contentDescription = LocalContext.current.getString(R.string.widget_cookie_action_repeat),
                     modifier = iconModifier,
                     colorFilter = ColorFilter.tint(
-                        if (isRepeatActive) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onTertiary
+                        if (isRepeatActive) StudioWidgetColors.onPrimary else StudioWidgetColors.onTertiary
                     )
                 )
             }
@@ -451,7 +453,7 @@ private fun CornerActionBadge(
                     contentDescription = null,
                     modifier = GlanceModifier.fillMaxSize(),
                     colorFilter = ColorFilter.tint(
-                        if (isFavorite) GlanceTheme.colors.primary else GlanceTheme.colors.tertiary
+                        if (isFavorite) StudioWidgetColors.primary else StudioWidgetColors.tertiary
                     )
                 )
                 Image(
@@ -461,7 +463,7 @@ private fun CornerActionBadge(
                     contentDescription = LocalContext.current.getString(R.string.widget_cookie_action_favorite),
                     modifier = iconModifier,
                     colorFilter = ColorFilter.tint(
-                        if (isFavorite) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onTertiary
+                        if (isFavorite) StudioWidgetColors.onPrimary else StudioWidgetColors.onTertiary
                     )
                 )
             }

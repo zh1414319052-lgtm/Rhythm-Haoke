@@ -1,5 +1,6 @@
 *.iml
 .gradle
+.kotlin/
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -20,3 +21,14 @@ private.properties.base64
 
 /app/release
 /.config
+
+# Local release/test handoffs and regenerable design exports are not public source.
+/docs/HAOKE_HANDOFF.json
+/docs/HAOKE_QA.md
+/docs/HAOKE_UI_QA.md
+/design/studio/build_design.py
+/design/studio/exports/
+/design/studio/verification/
+/design/studio/*.collab.sqlite3*
+/design/studio/*.lock
+**/__pycache__/

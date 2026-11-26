@@ -1,0 +1,41 @@
+{
+  "version": "1.0.6-haoke.1",
+  "wrapperCommit": "957fd7c2794457a14c1484fa3e3b58382aca4202",
+  "taglibCommit": "78298769de7485850613b0589d70503b8a8fc81c",
+  "utfcppCommit": "df857efc5bbc2aa84012d865f7d7e9cccdc08562",
+  "upstreamAarSha256": "fe29a3ced5cab0ba21659d9ca88a2079ceaaa01487166f3286baa8bd45c1f157",
+  "ndk": "29.0.14206865",
+  "cmake": "3.31.6",
+  "androidApi": 23,
+  "stl": "c++_static",
+  "patch": "Wrapper CMake minimum 4.1.2 -> 3.31.6; no other wrapper source edits.",
+  "sourceHashes": {
+    "taglib-android-wrapper": "7fc6f6e19f41e2ff91bc31775e3b2f61ba07b731dd1c5878136bfcc1b5ba810c",
+    "taglib-native": "8392108312602aa022ad1c83aefe6c4fb010aa348ef89f93f50d816d029235f1",
+    "utfcpp": "911ff4f13cc7bfece2b5f65e7468b962db19c9727f89d560b2617360af08f538"
+  },
+  "abis": {
+    "arm64-v8a": {
+      "sizeBytes": 1318968,
+      "sha256": "dc04e0f55e0c2d044dcbd83dd57283cb36b28f108a0ac1f31f24eb1a496f1d79"
+    },
+    "armeabi-v7a": {
+      "sizeBytes": 886288,
+      "sha256": "75a21ab639c5640261c1c7904ed68d6a6a23120c4dc2fcc943bb9aa2283e7863"
+    },
+    "x86_64": {
+      "sizeBytes": 1362720,
+      "sha256": "3f035ef5d1f5afb4b8b9ebbb2a396d0e801c9ddfcb4f073825f90983d79418f1"
+    },
+    "x86": {
+      "sizeBytes": 1333272,
+      "sha256": "62e40348413aea4b3e95303f9d5014841617d3b259e354f56c0fb4e82561decb"
+    }
+  },
+  "aar": {
+    "file": "taglib-haoke-1.0.6.aar",
+    "sizeBytes": 1958585,
+    "sha256": "dc72cc97356718658a4fc643b245d2a9a52c0c12a44bcab11ee81e0422cb4f59"
+  },
+  "recipeSha256": "19baa25fd995250af2341f8a816d9e77bcd60fac97c47f579f0fca3b08758719"
+}

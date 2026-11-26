@@ -672,7 +672,7 @@ private fun QueueHeader(
             ) {
                 Text(
                     text = context.getString(R.string.bottomsheet_queue),
-                    style = MaterialTheme.typography.displayMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -690,7 +690,7 @@ private fun QueueHeader(
                     Text(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                         style = MaterialTheme.typography.labelLarge,
-                        text = if (queueSize == 1) "1 song" else "$queueSize songs",
+                        text = context.getString(R.string.studio_song_count, queueSize),
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1,
                         color = MaterialTheme.colorScheme.onSurface

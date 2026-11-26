@@ -14,6 +14,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
@@ -58,6 +59,7 @@ fun TabAnimation(
     selectedIndex: Int,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
+    underlined: Boolean = false,
     transformOrigin: TransformOrigin = TransformOrigin.Center,
     content: @Composable () -> Unit
 ) {
@@ -70,19 +72,19 @@ fun TabAnimation(
     val animationSpec = tween<Float>(durationMillis = 250, easing = FastOutSlowInEasing)
 
     val backgroundColor by animateColorAsState(
-        targetValue = if (isSelected) selectedColor else unselectedColor,
+        targetValue = if (underlined) Color.Transparent else if (isSelected) selectedColor else unselectedColor,
         animationSpec = tween(durationMillis = 200),
         label = "Tab Background Color"
     )
     val contentColor by animateColorAsState(
-        targetValue = if (isSelected) onSelectedColor else onUnselectedColor,
+        targetValue = if (isSelected && underlined) selectedColor else if (isSelected) onSelectedColor else onUnselectedColor,
         animationSpec = tween(durationMillis = 200),
         label = "Tab Content Color"
     )
 
     // Handles the "pop" animation for the selected tab.
     LaunchedEffect(isSelected) {
-        if (isSelected) {
+        if (isSelected && !underlined) {
             launch {
                 scale.animateTo(1.05f, animationSpec = animationSpec)
                 scale.animateTo(1f, animationSpec = animationSpec)
@@ -95,7 +97,7 @@ fun TabAnimation(
 
     // Handles the offset for neighbor tabs when selection changes.
     LaunchedEffect(selectedIndex) {
-        if (!isSelected) {
+        if (!isSelected && !underlined) {
             val distance = index - selectedIndex
             if (abs(distance) == 1) { // Only affect direct neighbors
                 val direction = if (distance > 0) 1 else -1
@@ -123,7 +125,7 @@ fun TabAnimation(
                 translationX = offsetX.value
                 this.transformOrigin = transformOrigin
             }
-            .clip(CircleShape)
+            .clip(if (underlined) RoundedCornerShape(0.dp) else CircleShape)
             .background(
                 color = backgroundColor,
                 shape = CircleShape
@@ -144,8 +146,8 @@ fun TabAnimation(
                 this.selected = isSelected
                 this.role = Role.Tab
             }
-            .height(44.dp)
-            .padding(horizontal = 16.dp),
+            .height(48.dp)
+            .padding(horizontal = if (underlined) 10.dp else 16.dp),
         contentAlignment = Alignment.Center
     ) {
         CompositionLocalProvider(
@@ -153,5 +155,6 @@ fun TabAnimation(
         ) {
             content()
         }
+        if (underlined && isSelected) Box(Modifier.matchParentSize().padding(top = 46.dp).background(selectedColor))
     }
 }

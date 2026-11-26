@@ -10,9 +10,20 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.unit.sp
 import android.graphics.Typeface
 import chromahub.rhythm.app.R
+
+// Same commercially usable variable font as the editable design. Explicit axes avoid fake bold.
+@OptIn(ExperimentalTextApi::class)
+private val StudioFontFamily = FontFamily(
+    *listOf(300, 400, 500, 600, 700).map { weight ->
+        Font(R.font.noto_sans_sc, weight = FontWeight(weight),
+            variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+    }.toTypedArray()
+)
 
 // Material Design 3 Typography Scale
 // Following the latest M3 typography guidelines for better readability and hierarchy
@@ -152,6 +163,7 @@ fun getTypographyWithCustomFont(customFontFamily: FontFamily?): Typography {
 
 fun getFontFamilyByName(fontName: String): FontFamily {
     return when (fontName) {
+        "Noto Sans SC" -> StudioFontFamily
         "Slate", "Classic" -> FontFamily(Typeface.SERIF)
         "JetBrains", "Typewriter" -> FontFamily(Typeface.MONOSPACE)
         "Inter", "Modern" -> FontFamily(Typeface.SANS_SERIF)

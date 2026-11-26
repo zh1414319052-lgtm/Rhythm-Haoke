@@ -129,6 +129,7 @@ fun getCustomColorScheme(
     darkTheme: Boolean,
     themeIntensity: String = "STANDARD"
 ): ColorScheme {
+    if (schemeName == "Default" && themeIntensity == "STANDARD") return studioColorScheme(darkTheme)
     // Check if it's a custom hex color scheme first
     val customScheme = parseCustomColorScheme(schemeName, darkTheme, themeIntensity)
     if (customScheme != null) {
@@ -244,7 +245,7 @@ fun RhythmTheme(
     amoledTheme: Boolean = false,
     dynamicColor: Boolean = false,
     customColorScheme: String = "Default",
-    customFont: String = "System",
+    customFont: String = "Noto Sans SC",
     fontSource: String = "SYSTEM",
     customFontPath: String? = null,
     colorSource: String = "CUSTOM",
@@ -351,7 +352,7 @@ fun RhythmTheme(
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     MaterialTheme(
         colorScheme = colorScheme,
-        motionScheme = MotionScheme.expressive(),
+        motionScheme = MotionScheme.standard(),
         typography = typography,
         shapes = Shapes,
         content = content

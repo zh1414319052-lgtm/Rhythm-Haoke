@@ -1003,14 +1003,16 @@ fun LibraryScreen(
                     }
                 }
             ) {
-                Spacer(modifier = Modifier.height(5.dp))
+                Spacer(modifier = Modifier.height(0.dp))
                 
-                LargeTopAppBar(
+                androidx.compose.material3.TopAppBar(
                 navigationIcon = { },
                 title = {
                     val collapsedFraction = scrollBehavior.state.collapsedFraction
-                    val fontSize = (24 + (32 - 24) * (1 - collapsedFraction)).sp
+                    val fontSize = (24 + (30 - 24) * (1 - collapsedFraction)).sp
 
+                    Column(Modifier.padding(start = 4.dp)) {
+                    if (collapsedFraction < .5f) Text("Rhythm", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         text = if (isStreamingMode && streamingServiceConnected && streamingServiceName.isNotBlank()) {
                             "$streamingServiceName ${context.getString(R.string.library_title)}"
@@ -1018,11 +1020,12 @@ fun LibraryScreen(
                             context.getString(R.string.library_title)
                         },
                         style = MaterialTheme.typography.headlineLarge.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             fontSize = fontSize
                         ),
-                        modifier = Modifier.padding(start = 14.dp)
+                        modifier = Modifier
                     )
+                    }
                 },
                 actions = {
                     val currentTabId = visibleTabIds.getOrNull(selectedTabIndex)
@@ -1368,6 +1371,7 @@ fun LibraryScreen(
                         val isSelected = selectedTabIndex == index
                         
                         TabAnimation(
+                            underlined = true,
                             index = index,
                             selectedIndex = selectedTabIndex,
                             title = tabs[index],
@@ -1391,23 +1395,7 @@ fun LibraryScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    val currentTabId = visibleTabIds.getOrNull(index)
-                                    Icon(
-                                        imageVector = when (currentTabId) {
-                                            "SONGS" -> RhythmIcons.HeadphonesFilled
-                                            "LIKED" -> RhythmIcons.FavoriteFilled
-                                            "PLAYLISTS" -> RhythmIcons.PlaylistFilled
-                                            "ALBUMS" -> RhythmIcons.Music.Album
-                                            "ARTISTS" -> RhythmIcons.Artist
-                                            "ALBUM_ARTISTS" -> MaterialSymbolIcon("person_pin")
-                                            "DATES" -> RhythmIcons.CalendarMonth
-                                            "EXPLORER" -> RhythmIcons.Folder
-                                            else -> RhythmIcons.HeadphonesFilled
-                                        },
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                    Text(
+                                                                        Text(
                                         text = tabs[index],
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
@@ -1419,6 +1407,7 @@ fun LibraryScreen(
                     
                     item {
                         TabAnimation(
+                            underlined = true,
                             index = tabs.size,
                             selectedIndex = -1,
                             title = stringResource(R.string.bottomsheet_timer_edit),
@@ -3308,30 +3297,21 @@ fun LibrarySongItem(
     val isCurrentSong = currentSong?.id == song.id
 
     val titleColor by animateColorAsState(
-        targetValue = if (isCurrentSong && !isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+        targetValue = if (isCurrentSong && !isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
         animationSpec = tween(300),
         label = "titleColor"
     )
     val supportingColor by animateColorAsState(
-        targetValue = if (isCurrentSong && !isSelected) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.75f) else MaterialTheme.colorScheme.onSurfaceVariant,
+        targetValue = MaterialTheme.colorScheme.onSurfaceVariant,
         animationSpec = tween(300),
         label = "supportingColor"
     )
 
-    val moreButtonContainerColor by animateColorAsState(
-        targetValue = if (isCurrentSong && !isSelected)
-            MaterialTheme.colorScheme.onPrimary
-        else
-            MaterialTheme.colorScheme.primaryContainer,
-        animationSpec = tween(300),
-        label = "moreButtonContainerColor"
-    )
+    val moreButtonContainerColor = Color.Transparent
     val moreButtonContentColor by animateColorAsState(
-        targetValue = if (isCurrentSong && !isSelected)
-            MaterialTheme.colorScheme.primary
-        else
-            MaterialTheme.colorScheme.onPrimaryContainer,
-        animationSpec = tween(300),
+        targetValue = if (isCurrentSong && !isSelected) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = tween(180),
         label = "moreButtonContentColor"
     )
 
@@ -3347,7 +3327,7 @@ fun LibrarySongItem(
     val containerColorForSelection by animateColorAsState(
         targetValue = when {
             isSelected -> MaterialTheme.colorScheme.secondaryContainer
-            isCurrentSong -> MaterialTheme.colorScheme.primary
+            isCurrentSong -> MaterialTheme.colorScheme.primary.copy(alpha = 0.04f)
             else -> Color.Transparent
         },
         animationSpec = tween(durationMillis = 300),
@@ -3357,8 +3337,8 @@ fun LibrarySongItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 72.dp)
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 4.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -3367,10 +3347,10 @@ fun LibrarySongItem(
             Surface(
                 shape = rememberExpressiveShapeFor(
                     ExpressiveShapeTarget.SONG_ART,
-                    fallbackShape = MaterialTheme.shapes.large
+                    fallbackShape = RoundedCornerShape(8.dp)
                 ),
-                modifier = Modifier.size(60.dp),
-                border = if (isCurrentSong && !isSelected) BorderStroke(2.dp, MaterialTheme.colorScheme.onPrimary) else null
+                modifier = Modifier.size(44.dp),
+                border = if (isCurrentSong && !isSelected) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null
             ) {
                 M3ImageUtils.TrackImage(
                     imageUrl = song.artworkUri,
@@ -3383,12 +3363,12 @@ fun LibrarySongItem(
             if (isSelected) {
                 Box(
                     modifier = Modifier
-                        .size(60.dp)
+                        .size(44.dp)
                         .background(
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
                             shape = rememberExpressiveShapeFor(
                                 ExpressiveShapeTarget.SONG_ART,
-                                fallbackShape = MaterialTheme.shapes.large
+                                fallbackShape = RoundedCornerShape(8.dp)
                             )
                         ),
                     contentAlignment = Alignment.Center
@@ -3457,7 +3437,7 @@ fun LibrarySongItem(
                     Icon(
                         imageVector = MaterialSymbolIcon("download_for_offline", filled = true),
                         contentDescription = stringResource(R.string.streaming_downloaded),
-                        tint = if (isCurrentSong && !isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(14.dp)
                     )
                 } else if (isDownloading) {
@@ -3474,7 +3454,7 @@ fun LibrarySongItem(
                     Icon(
                         imageVector = MaterialSymbolIcon("sync"),
                         contentDescription = stringResource(R.string.streaming_downloading),
-                        tint = if (isCurrentSong && !isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .size(14.dp)
                             .graphicsLayer { rotationZ = rotation }
@@ -3506,8 +3486,8 @@ fun LibrarySongItem(
                         }
                     },
                     modifier = Modifier
-                        .width(32.dp)
-                        .height(44.dp),
+                        .width(48.dp)
+                        .height(48.dp),
                     shape = RoundedCornerShape(50),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = moreButtonContainerColor,
@@ -3647,8 +3627,8 @@ fun LibrarySongItemWrapper(
     val containerColor by animateColorAsState(
         targetValue = when {
             isSelected -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
-            isCurrentSong -> MaterialTheme.colorScheme.primary
-            else -> MaterialTheme.colorScheme.surfaceContainer
+            isCurrentSong -> MaterialTheme.colorScheme.primary.copy(alpha = 0.04f)
+            else -> Color.Transparent
         },
         animationSpec = tween(300),
         label = "containerColor"

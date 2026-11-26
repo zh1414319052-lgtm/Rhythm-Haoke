@@ -317,6 +317,11 @@ fun ThemeCustomizationSettingsScreen(onBackClick: () -> Unit) {
     val fontOptions = remember(context) {
         listOf(
             FontOption(
+                name = "Noto Sans SC",
+                displayName = "Noto Sans SC",
+                description = context.getString(R.string.studio_font_desc)
+            ),
+            FontOption(
                 name = "Geom",
                 displayName = "Geom",
                 description = context.getString(R.string.font_geom_desc)

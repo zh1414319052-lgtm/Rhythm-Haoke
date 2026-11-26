@@ -1135,14 +1135,14 @@ class RhythmMusicWidget : GlanceAppWidget() {
                     provider = ImageProvider(cookiePlaceholder),
                     contentDescription = null,
                     modifier = GlanceModifier.fillMaxSize(),
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.primaryContainer)
+                    colorFilter = ColorFilter.tint(StudioWidgetColors.primaryContainer)
                 )
                 Image(
                     provider = ImageProvider(R.drawable.ic_notification),
                     contentDescription = LocalContext.current.getString(R.string.rhythmmusicwidget_album_art_placeholder),
                     modifier = GlanceModifier.size(placeholderSizeDp),
                     contentScale = ContentScale.Fit,
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimaryContainer)
+                    colorFilter = ColorFilter.tint(StudioWidgetColors.onPrimaryContainer)
                 )
             }
         }
@@ -1152,8 +1152,8 @@ class RhythmMusicWidget : GlanceAppWidget() {
     private fun PlayPauseButton(
         modifier: GlanceModifier = GlanceModifier,
         isPlaying: Boolean,
-        iconColor: ColorProvider = GlanceTheme.colors.onPrimary,
-        backgroundColor: ColorProvider = GlanceTheme.colors.primary,
+        iconColor: ColorProvider = StudioWidgetColors.onPrimary,
+        backgroundColor: ColorProvider = StudioWidgetColors.primary,
         iconSize: Dp = 24.dp,
         cornerRadius: Dp = 24.dp
     ) {
@@ -1176,8 +1176,8 @@ class RhythmMusicWidget : GlanceAppWidget() {
     @Composable
     private fun NextButton(
         modifier: GlanceModifier = GlanceModifier,
-        iconColor: ColorProvider = GlanceTheme.colors.onTertiary,
-        backgroundColor: ColorProvider = GlanceTheme.colors.tertiary,
+        iconColor: ColorProvider = StudioWidgetColors.onTertiary,
+        backgroundColor: ColorProvider = StudioWidgetColors.tertiary,
         iconSize: Dp = 24.dp,
         cornerRadius: Dp = 24.dp
     ) {
@@ -1200,8 +1200,8 @@ class RhythmMusicWidget : GlanceAppWidget() {
     @Composable
     private fun PreviousButton(
         modifier: GlanceModifier = GlanceModifier,
-        iconColor: ColorProvider = GlanceTheme.colors.onTertiary,
-        backgroundColor: ColorProvider = GlanceTheme.colors.tertiary,
+        iconColor: ColorProvider = StudioWidgetColors.onTertiary,
+        backgroundColor: ColorProvider = StudioWidgetColors.tertiary,
         iconSize: Dp = 24.dp,
         cornerRadius: Dp = 24.dp
     ) {
@@ -1267,7 +1267,7 @@ class RhythmMusicWidget : GlanceAppWidget() {
             1 -> ColorProvider(Color(0xFF131215)) // Solid Dark
             2 -> ColorProvider(Color(0xD9131215)) // Translucent Dark
             3 -> ColorProvider(Color(0xFF2D235C)) // Solid Purple
-            else -> GlanceTheme.colors.widgetBackground // Dynamic
+            else -> StudioWidgetColors.widgetBackground // Dynamic
         }
     }
     
@@ -1276,7 +1276,7 @@ class RhythmMusicWidget : GlanceAppWidget() {
         return when (theme) {
             3 -> ColorProvider(Color(0xFFFFFFFF)) // White on Purple
             1, 2 -> ColorProvider(Color(0xFFE6E1E5)) // Light on Dark
-            else -> GlanceTheme.colors.onSurface
+            else -> StudioWidgetColors.onSurface
         }
     }
     
@@ -1285,7 +1285,7 @@ class RhythmMusicWidget : GlanceAppWidget() {
         return when (theme) {
             3 -> ColorProvider(Color(0xFFE8DEF8)) // Lavender on Purple
             1, 2 -> ColorProvider(Color(0xFFCAC4D0)) // Gray on Dark
-            else -> GlanceTheme.colors.onSurfaceVariant
+            else -> StudioWidgetColors.onSurfaceVariant
         }
     }
     

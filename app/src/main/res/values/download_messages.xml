@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="download_offline">Cannot download while offline</string>
+    <string name="download_started_named">Downloading %1$s…</string>
+    <string name="download_completed_named">Downloaded %1$s</string>
+    <string name="download_failed_named">Could not download %1$s. Please retry.</string>
+    <string name="download_failed_generic">Download failed. Check the connection and available storage, then retry.</string>
+    <string name="download_started_generic">Downloading track…</string>
+    <string name="download_completed_generic">Track downloaded</string>
+    <string name="download_removed">Download removed</string>
+    <string name="download_remove_failed">Could not remove the download. Please retry.</string>
+    <string name="download_multiple">Downloading %1$d tracks…</string>
+</resources>

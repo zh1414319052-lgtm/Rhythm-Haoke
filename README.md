@@ -1,4 +1,14 @@
 
+# Rhythm · Haoke / 节拍音乐播放器 · 浩科版
+
+<img src="assets/rhythm-haoke-icon.png" alt="Rhythm · Haoke app icon" width="96" height="96">
+
+[安装与版本信息 / Install and release information](https://www.haoke.org/software/94c5ebb353ca11e3) · [发行与构建说明 / Release and build notes](docs/HAOKE_RELEASE.md)
+
+基于 Rhythm 的 Android 版本，重新设计首页、曲库、播放器和小组件，支持中英双语与签名更新。Haoke is an independent Android edition of Rhythm with a refreshed interface, Chinese and English, and signed updates.
+
+下方保留上游项目说明。The original project description follows.
+
 <div align="center">
 
 <picture>

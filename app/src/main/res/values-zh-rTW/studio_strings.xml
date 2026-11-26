@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="studio_font_desc">清晰的中英文排版</string>
+  <string name="studio_scope_local">本地</string>
+  <string name="studio_scope_streaming">自建音乐库</string>
+  <string name="studio_toggle_theme">切换深浅主题</string>
+  <string name="studio_welcome_title">让音乐\n回到你身边</string>
+  <string name="studio_welcome_description">播放本地音乐，连接自建音乐库。</string>
+  <string name="studio_now_playing">正在播放</string>
+  <string name="studio_more_controls">更多播放操作</string>
+  <string name="studio_favorite">喜欢</string>
+  <string name="studio_shuffle">随机播放</string>
+  <string name="studio_previous">上一首</string>
+  <string name="studio_next">下一首</string>
+  <string name="studio_play_pause">播放或暂停</string>
+  <string name="studio_repeat">循环播放</string>
+  <string name="studio_lyrics">歌词</string>
+  <string name="studio_queue">播放队列</string>
+  <string name="studio_equalizer">均衡器</string>
+  <string name="studio_song_count">%1$d 首歌曲</string>
+  <string name="studio_widget_loading">正在加载小组件…</string>
+</resources>

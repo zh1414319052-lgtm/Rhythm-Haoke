@@ -100,6 +100,10 @@ import chromahub.rhythm.app.util.windowScreenWidthDp
 import chromahub.rhythm.app.util.windowScreenHeightDp
 
 class RhythmGuardTimeoutActivity : AppCompatActivity() {
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(chromahub.rhythm.app.util.RhythmLocale.wrap(base))
+    }
+
 
     private val appSettings by lazy { AppSettings.getInstance(applicationContext) }
 

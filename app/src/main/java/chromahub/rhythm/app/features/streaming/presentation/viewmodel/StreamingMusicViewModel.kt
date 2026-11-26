@@ -1504,13 +1504,13 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
      */
     fun downloadSong(song: StreamingSong) {
         if (!_isOnline.value || !NetworkUtils.isNetworkAvailable(getApplication()) || appSettings.offlineMode.value) {
-            showToast("Cannot download while offline")
+            showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_offline))
             return
         }
         viewModelScope.launch {
             if (_downloadingSongIds.value.contains(song.id)) return@launch
             _downloadingSongIds.value = _downloadingSongIds.value + song.id
-            showToast("Downloading ${song.title}...")
+            showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_started_named, song.title))
             try {
                 val success = repository.downloadSong(song)
                 if (success) {
@@ -1518,15 +1518,16 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
                     _downloadedSongs.value = downloaded
                     _downloadedAlbums.value = deriveAlbumsFromSongs(downloaded, limit = 500)
                     _downloadedArtists.value = deriveArtistsFromSongs(downloaded, limit = 500)
-                    showToast("Downloaded ${song.title}")
+                    showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_completed_named, song.title))
                     if (!_isAuthenticated.value || appSettings.offlineMode.value || !NetworkUtils.isNetworkAvailable(getApplication())) {
                         switchToDownloadedMode()
                     }
                 } else {
-                    showToast("Failed to download ${song.title}")
+                    showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_failed_named, song.title))
                 }
             } catch (e: Exception) {
-                showToast("Download failed: ${e.message ?: "Server error"}")
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_failed_generic))
             } finally {
                 _downloadingSongIds.value = _downloadingSongIds.value - song.id
             }
@@ -1538,7 +1539,7 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
      */
     fun downloadSongById(songId: String) {
         if (!_isOnline.value || !NetworkUtils.isNetworkAvailable(getApplication()) || appSettings.offlineMode.value) {
-            showToast("Cannot download while offline")
+            showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_offline))
             return
         }
         val song = _allSongs.value.firstOrNull { it.id == songId }
@@ -1551,7 +1552,7 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
             viewModelScope.launch {
                 if (_downloadingSongIds.value.contains(songId)) return@launch
                 _downloadingSongIds.value = _downloadingSongIds.value + songId
-                showToast("Downloading track...")
+                showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_started_generic))
                 try {
                     val success = repository.downloadSong(songId)
                     if (success) {
@@ -1559,15 +1560,16 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
                         _downloadedSongs.value = downloaded
                         _downloadedAlbums.value = deriveAlbumsFromSongs(downloaded, limit = 500)
                         _downloadedArtists.value = deriveArtistsFromSongs(downloaded, limit = 500)
-                        showToast("Track downloaded")
+                        showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_completed_generic))
                         if (!_isAuthenticated.value || appSettings.offlineMode.value || !NetworkUtils.isNetworkAvailable(getApplication())) {
                             switchToDownloadedMode()
                         }
                     } else {
-                        showToast("Failed to download track")
+                        showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_failed_generic))
                     }
                 } catch (e: Exception) {
-                    showToast("Download failed: ${e.message ?: "Server error"}")
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_failed_generic))
                 } finally {
                     _downloadingSongIds.value = _downloadingSongIds.value - songId
                 }
@@ -1587,15 +1589,16 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
                     _downloadedSongs.value = downloaded
                     _downloadedAlbums.value = deriveAlbumsFromSongs(downloaded, limit = 500)
                     _downloadedArtists.value = deriveArtistsFromSongs(downloaded, limit = 500)
-                    showToast("Download removed")
+                    showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_removed))
                     if (!_isAuthenticated.value || appSettings.offlineMode.value || !NetworkUtils.isNetworkAvailable(getApplication())) {
                         switchToDownloadedMode()
                     }
                 } else {
-                    showToast("Failed to remove download")
+                    showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_remove_failed))
                 }
             } catch (e: Exception) {
-                showToast("Failed to remove download: ${e.message}")
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_remove_failed))
             }
         }
     }
@@ -1605,12 +1608,12 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
      */
     fun downloadSongs(songs: List<StreamingSong>) {
         if (!_isOnline.value || !NetworkUtils.isNetworkAvailable(getApplication()) || appSettings.offlineMode.value) {
-            showToast("Cannot download while offline")
+            showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_offline))
             return
         }
         val pending = songs.filter { !isSongDownloaded(it.id) && !_downloadingSongIds.value.contains(it.id) }
         if (pending.isEmpty()) return
-        showToast("Downloading ${pending.size} tracks...")
+        showToast(getApplication<android.app.Application>().getString(chromahub.rhythm.app.R.string.download_multiple, pending.size))
         viewModelScope.launch {
             pending.forEach { song ->
                 downloadSong(song)

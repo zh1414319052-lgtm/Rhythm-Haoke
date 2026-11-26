@@ -133,7 +133,7 @@ val WarningDark = Color(0xFFFFB74D) // Light orange for dark theme
 // Material 3 Preset Theme Seeds
 // ============================================
 
-val PresetDefaultSeed = Color(0xFF6750A4)
+val PresetDefaultSeed = Color(0xFFBCE5C6)
 val PresetWarmSeed = Color(0xFFFF6B35)
 val PresetCoolSeed = Color(0xFF1E88E5)
 val PresetForestSeed = Color(0xFF2E7D32)

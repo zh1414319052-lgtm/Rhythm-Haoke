@@ -39,6 +39,15 @@ import kotlinx.coroutines.launch
  * - ANR Watchdog (debug builds)
  */
 class RhythmApplication : Application(), ImageLoaderFactory {
+
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(chromahub.rhythm.app.util.RhythmLocale.wrap(base))
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        chromahub.rhythm.app.util.RhythmLocale.apply(this)
+    }
     
     companion object {
         private const val TAG = "RhythmApplication"
@@ -54,6 +63,7 @@ class RhythmApplication : Application(), ImageLoaderFactory {
     
     override fun onCreate() {
         super.onCreate()
+        chromahub.rhythm.app.util.RhythmLocale.apply(this)
         
         instance = this
         

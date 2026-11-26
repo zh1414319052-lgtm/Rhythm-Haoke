@@ -109,7 +109,7 @@
         <receiver
             android:name=".infrastructure.widget.glance.RhythmLyricsWidgetReceiver"
             android:exported="true"
-            android:label="Rhythm Lyrics"
+            android:label="@string/widget_lyrics_name"
             android:enabled="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -123,7 +123,7 @@
         <receiver
             android:name=".infrastructure.widget.glance.RhythmCookieWidgetReceiver"
             android:exported="true"
-            android:label="Rhythm Cookie"
+            android:label="@string/widget_cookie_section_title"
             android:enabled="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -137,7 +137,7 @@
         <receiver
             android:name=".infrastructure.widget.glance.RhythmStatsWidgetReceiver"
             android:exported="true"
-            android:label="Rhythm Stats"
+            android:label="@string/widget_stats_name"
             android:enabled="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -222,7 +222,7 @@
         <activity
             android:name=".activities.ExternalPlaybackActivity"
             android:exported="true"
-            android:label="Play Audio"
+            android:label="@string/tile_play_music"
             android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"
             android:launchMode="singleTask"
             android:excludeFromRecents="false"

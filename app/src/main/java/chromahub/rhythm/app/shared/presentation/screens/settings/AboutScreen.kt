@@ -239,9 +239,9 @@ fun AboutScreen(
                             )
                             Spacer(modifier = Modifier.width(2.dp))
                             Text(
-                                text = context.getString(R.string.app_name),
-                                style = MaterialTheme.typography.displaySmall,
-                                fontWeight = FontWeight.Bold,
+                                text = context.getString(R.string.cd_rhythm_splash),
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                         }
@@ -497,7 +497,7 @@ fun AboutScreen(
                         hapticFeedback = haptics,
                         item = SettingItem(
                             icon = RhythmIcons.Download,
-                            title = context.getString(R.string.settings_about_check_updates),
+                            title = context.getString(if (chromahub.rhythm.app.BuildConfig.HAOKE_EDITION) R.string.haoke_update_check else R.string.settings_about_check_updates),
                             description = context.getString(R.string.updates_check_again),
                             onClick = {
                                 appUpdaterViewModel.checkForUpdates(force = true)

@@ -80,7 +80,7 @@ fun StandardBottomSheetHeader(
             ) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.displayMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Start

@@ -23,10 +23,10 @@ val Shapes = Shapes(
     medium = RoundedCornerShape(16.dp),
     
     // Large components (sheets, dialogs, large cards)
-    large = RoundedCornerShape(24.dp),
+    large = RoundedCornerShape(20.dp),
     
     // Extra large components (full-width modals, prominent surfaces)
-    extraLarge = RoundedCornerShape(32.dp)
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 // Expressive shape variants for M3 Expressive design

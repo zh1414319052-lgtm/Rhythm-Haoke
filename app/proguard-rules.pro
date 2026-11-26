@@ -81,3 +81,12 @@
 -dontwarn java.awt.**
 -dontwarn javax.sound.**
 -dontwarn javax.swing.**
+
+# Persisted update checkpoints/reminder decisions must retain field names across releases.
+-keep class chromahub.rhythm.app.updates.HaokeUpdateState { *; }
+
+# The release instrumentation runner shares AndroidX Tracing from the target app.
+-keepclassmembers class androidx.tracing.Trace {
+    public static void beginSection(java.lang.String);
+    public static void endSection();
+}

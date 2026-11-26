@@ -69,10 +69,10 @@ data class SettingsBadgePalette(
     val tintDark: Color get() = tint
 
     @Composable
-    fun containerColor(isDark: Boolean = false): Color = container
+    fun containerColor(isDark: Boolean = false): Color = MaterialTheme.colorScheme.surfaceContainerHigh
 
     @Composable
-    fun iconTintColor(isDark: Boolean = false): Color = tint
+    fun iconTintColor(isDark: Boolean = false): Color = MaterialTheme.colorScheme.primary
 }
 
 /**
@@ -300,8 +300,8 @@ fun Material3SettingsGroup(
             Text(
                 text = it,
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(bottom = 8.dp, top = 18.dp)
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 12.dp, top = 24.dp)
             )
         }
 
@@ -309,23 +309,23 @@ fun Material3SettingsGroup(
             modifier = Modifier
                 .fillMaxWidth()
                 .animateContentSize(),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
             items.forEachIndexed { index, item ->
                 val isLast = index == items.size - 1
                 val shape = when {
                     lastItemShape != null && isLast -> lastItemShape
                     itemShape != null -> itemShape
-                    items.size == 1 -> RoundedCornerShape(24.dp)
+                    items.size == 1 -> RoundedCornerShape(20.dp)
                     index == 0 -> RoundedCornerShape(
-                        topStart = 24.dp, topEnd = 24.dp,
-                        bottomStart = 6.dp, bottomEnd = 6.dp
+                        topStart = 20.dp, topEnd = 20.dp,
+                        bottomStart = 0.dp, bottomEnd = 0.dp
                     )
                     isLast -> RoundedCornerShape(
-                        topStart = 6.dp, topEnd = 6.dp,
-                        bottomStart = 24.dp, bottomEnd = 24.dp
+                        topStart = 0.dp, topEnd = 0.dp,
+                        bottomStart = 20.dp, bottomEnd = 20.dp
                     )
-                    else -> RoundedCornerShape(6.dp)
+                    else -> RoundedCornerShape(0.dp)
                 }
 
                 val itemPalette = item.palette ?: sectionPalette ?: getIconPalette(item.icon)
@@ -343,7 +343,7 @@ fun Material3SettingsGroup(
                     Material3SettingsItemRow(
                         item = item,
                         fallbackPalette = itemPalette,
-                        fallbackShape = item.iconShape ?: iconShape ?: CircleShape
+                        fallbackShape = item.iconShape ?: iconShape ?: RoundedCornerShape(10.dp)
                     )
                 }
             }
@@ -376,7 +376,7 @@ private fun Material3SettingsItemRow(
 
     // Expressive press scale animation
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.97f else 1f,
+        targetValue = if (isPressed) 0.99f else 1f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMedium
@@ -424,7 +424,7 @@ private fun Material3SettingsItemRow(
                 indication = null,
                 onClick = { item.onClick?.invoke() }
             )
-            .padding(horizontal = 21.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Icon with circle background or custom leadingContent
@@ -433,7 +433,7 @@ private fun Material3SettingsItemRow(
             Spacer(modifier = Modifier.width(16.dp))
         } else item.icon?.let { icon ->
             Surface(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(36.dp),
                 shape = item.iconShape ?: fallbackShape,
                 color = iconBgColor,
                 tonalElevation = if (item.isHighlighted) 2.dp else 0.dp
@@ -491,8 +491,8 @@ private fun Material3SettingsItemRow(
                 ) {
                     Text(
                         text = when (scope) {
-                            SettingScope.LOCAL -> "Local"
-                            SettingScope.STREAMING -> "Streaming"
+                            SettingScope.LOCAL -> androidx.compose.ui.res.stringResource(chromahub.rhythm.app.R.string.studio_scope_local)
+                            SettingScope.STREAMING -> androidx.compose.ui.res.stringResource(chromahub.rhythm.app.R.string.studio_scope_streaming)
                             SettingScope.BOTH -> "Both"
                         },
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),

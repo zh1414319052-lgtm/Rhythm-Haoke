@@ -141,9 +141,9 @@ fun FullScreenLyricsView(
 
     // Detect light or dark theme based on the app's theme background luminance
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val baseBgColor = if (isDark) Color.Black else Color.White
-    val textPrimaryColor = if (isDark) Color.White else Color.Black
-    val textSecondaryColor = if (isDark) Color.White.copy(alpha = 0.65f) else Color.Black.copy(alpha = 0.65f)
+    val baseBgColor = MaterialTheme.colorScheme.background
+    val textPrimaryColor = MaterialTheme.colorScheme.onSurface
+    val textSecondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
     val glassBgColor = (if (isDark) Color.White else Color.Black).copy(alpha = 0.08f)
     val glassBorderColor = (if (isDark) Color.White else Color.Black).copy(alpha = 0.12f)
 

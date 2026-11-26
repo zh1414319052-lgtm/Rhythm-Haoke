@@ -1,0 +1,1697 @@
+{
+  "note": "Boards include themes, variants and states; this is not a functional-page count. Native shared styling does not prove pixel identity.",
+  "boards": [
+    {
+      "id": "library-songs",
+      "name": "音乐库 · 歌曲",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt",
+      "designPng": "exports/core-reviewed/library-songs.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "library-albums",
+      "name": "音乐库 · 专辑",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/library-albums.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "library-artists",
+      "name": "音乐库 · 艺术家",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/library-artists.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "library-playlists",
+      "name": "音乐库 · 歌单",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/library-playlists.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "library-folders",
+      "name": "音乐库 · 文件夹",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/library-folders.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "home",
+      "name": "首页",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/HomeScreen.kt",
+      "designPng": "exports/core-reviewed/home.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "search",
+      "name": "搜索结果",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/UniversalSearchScreen.kt",
+      "designPng": "exports/core-reviewed/search.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "search-empty",
+      "name": "搜索 · 无结果",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/UniversalSearchScreen.kt",
+      "designPng": "exports/core-reviewed/search-empty.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "player-material",
+      "name": "标准播放器",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/player/MaterialPlayerScreen.kt",
+      "designPng": "exports/core-reviewed/player-material.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "player-default",
+      "name": "经典播放器",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/player/PlayerScreen.kt",
+      "designPng": "exports/core-reviewed/player-default.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "player-expressive",
+      "name": "灵动播放器",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/player/ExpressivePlayerScreen.kt",
+      "designPng": "exports/core-reviewed/player-expressive.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "lyrics",
+      "name": "同步歌词",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/components/lyrics",
+      "designPng": "exports/core-reviewed/lyrics.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "album-detail",
+      "name": "专辑详情",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/AlbumDetailScreen.kt",
+      "designPng": "exports/core-reviewed/album-detail.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "artist-detail",
+      "name": "艺术家详情",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/ArtistDetailScreen.kt",
+      "designPng": "exports/core-reviewed/artist-detail.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "playlist-detail",
+      "name": "歌单详情",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/PlaylistDetailScreen.kt",
+      "designPng": "exports/core-reviewed/playlist-detail.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "equalizer",
+      "name": "均衡器",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/EqualizerScreen.kt",
+      "designPng": "exports/core-reviewed/equalizer.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "stats",
+      "name": "聆听统计",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/RhythmStatsScreen.kt",
+      "designPng": "exports/core-reviewed/stats.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "streaming-services",
+      "name": "选择音乐服务",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/StreamingIntegrationScreen.kt",
+      "designPng": "exports/core-reviewed/streaming-services.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "connect-subsonic",
+      "name": "连接 Subsonic",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/StreamingServiceSetupScreen.kt",
+      "designPng": "exports/core-reviewed/connect-subsonic.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "connect-jellyfin",
+      "name": "连接 Jellyfin",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/StreamingServiceSetupScreen.kt",
+      "designPng": "exports/core-reviewed/connect-jellyfin.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-welcome",
+      "name": "首次使用 · 让音乐回到你身边",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-welcome.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "onboarding-app-mode",
+      "name": "首次使用 · 选择音乐来源",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-app-mode.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-permissions",
+      "name": "首次使用 · 访问音乐文件",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-permissions.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-media-scan",
+      "name": "首次使用 · 整理你的音乐库",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-media-scan.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-tour",
+      "name": "首次使用 · 按你的节奏设置",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-tour.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-guard",
+      "name": "首次使用 · 照顾你的听感",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-guard.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-audio",
+      "name": "首次使用 · 调整播放体验",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-audio.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-theme",
+      "name": "首次使用 · 选择外观",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-theme.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-player",
+      "name": "首次使用 · 选择播放器样式",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-player.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-gestures",
+      "name": "首次使用 · 熟悉操作手势",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-gestures.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-widgets",
+      "name": "首次使用 · 桌面上的音乐",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-widgets.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-integrations",
+      "name": "首次使用 · 连接其他服务",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-integrations.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-updater",
+      "name": "首次使用 · 保持版本更新",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-updater.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-backup",
+      "name": "首次使用 · 保存你的设置",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-backup.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-stats",
+      "name": "首次使用 · 留住聆听足迹",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-stats.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-finished",
+      "name": "首次使用 · 准备好开始了",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-finished.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "add-to-playlist",
+      "name": "添加到歌单",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/AddToPlaylistScreen.kt",
+      "designPng": "exports/core-reviewed/add-to-playlist.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "external-player",
+      "name": "外部文件播放",
+      "group": "core",
+      "kind": "page/state",
+      "source": "activities/ExternalPlaybackActivity.kt",
+      "designPng": "exports/core-reviewed/external-player.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "crash",
+      "name": "遇到了一点问题",
+      "group": "core",
+      "kind": "page/state",
+      "source": "activities/CrashActivity.kt",
+      "designPng": "exports/core-reviewed/crash.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "guard-timeout",
+      "name": "休息一下，再继续听",
+      "group": "core",
+      "kind": "page/state",
+      "source": "activities/RhythmGuardTimeoutActivity.kt",
+      "designPng": "exports/core-reviewed/guard-timeout.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-library-songs",
+      "name": "音乐库 · 歌曲 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt",
+      "designPng": "exports/core-reviewed/light-library-songs.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "light-library-albums",
+      "name": "音乐库 · 专辑 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/light-library-albums.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-library-artists",
+      "name": "音乐库 · 艺术家 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/light-library-artists.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-library-playlists",
+      "name": "音乐库 · 歌单 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/light-library-playlists.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-library-folders",
+      "name": "音乐库 · 文件夹 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/light-library-folders.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-home",
+      "name": "首页 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/HomeScreen.kt",
+      "designPng": "exports/core-reviewed/light-home.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-search",
+      "name": "搜索结果 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/UniversalSearchScreen.kt",
+      "designPng": "exports/core-reviewed/light-search.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-search-empty",
+      "name": "搜索 · 无结果 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/UniversalSearchScreen.kt",
+      "designPng": "exports/core-reviewed/light-search-empty.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-player-material",
+      "name": "标准播放器 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/player/MaterialPlayerScreen.kt",
+      "designPng": "exports/core-reviewed/light-player-material.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "light-player-default",
+      "name": "经典播放器 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/player/PlayerScreen.kt",
+      "designPng": "exports/core-reviewed/light-player-default.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-player-expressive",
+      "name": "灵动播放器 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/player/ExpressivePlayerScreen.kt",
+      "designPng": "exports/core-reviewed/light-player-expressive.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-lyrics",
+      "name": "同步歌词 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/components/lyrics",
+      "designPng": "exports/core-reviewed/light-lyrics.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "light-album-detail",
+      "name": "专辑详情 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/AlbumDetailScreen.kt",
+      "designPng": "exports/core-reviewed/light-album-detail.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-artist-detail",
+      "name": "艺术家详情 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/ArtistDetailScreen.kt",
+      "designPng": "exports/core-reviewed/light-artist-detail.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-playlist-detail",
+      "name": "歌单详情 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/PlaylistDetailScreen.kt",
+      "designPng": "exports/core-reviewed/light-playlist-detail.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-equalizer",
+      "name": "均衡器 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/EqualizerScreen.kt",
+      "designPng": "exports/core-reviewed/light-equalizer.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-stats",
+      "name": "聆听统计 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/RhythmStatsScreen.kt",
+      "designPng": "exports/core-reviewed/light-stats.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-streaming-services",
+      "name": "选择音乐服务 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/StreamingIntegrationScreen.kt",
+      "designPng": "exports/core-reviewed/light-streaming-services.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-connect-subsonic",
+      "name": "连接 Subsonic · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/StreamingServiceSetupScreen.kt",
+      "designPng": "exports/core-reviewed/light-connect-subsonic.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-connect-jellyfin",
+      "name": "连接 Jellyfin · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/StreamingServiceSetupScreen.kt",
+      "designPng": "exports/core-reviewed/light-connect-jellyfin.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-welcome",
+      "name": "首次使用 · 让音乐回到你身边 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-welcome.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "light-onboarding-app-mode",
+      "name": "首次使用 · 选择音乐来源 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-app-mode.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-permissions",
+      "name": "首次使用 · 访问音乐文件 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-permissions.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-media-scan",
+      "name": "首次使用 · 整理你的音乐库 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-media-scan.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-tour",
+      "name": "首次使用 · 按你的节奏设置 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-tour.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-guard",
+      "name": "首次使用 · 照顾你的听感 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-guard.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-audio",
+      "name": "首次使用 · 调整播放体验 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-audio.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-theme",
+      "name": "首次使用 · 选择外观 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-theme.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-player",
+      "name": "首次使用 · 选择播放器样式 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-player.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-gestures",
+      "name": "首次使用 · 熟悉操作手势 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-gestures.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-widgets",
+      "name": "首次使用 · 桌面上的音乐 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-widgets.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-integrations",
+      "name": "首次使用 · 连接其他服务 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-integrations.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-updater",
+      "name": "首次使用 · 保持版本更新 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-updater.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-backup",
+      "name": "首次使用 · 保存你的设置 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-backup.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-stats",
+      "name": "首次使用 · 留住聆听足迹 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-stats.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-finished",
+      "name": "首次使用 · 准备好开始了 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-finished.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-add-to-playlist",
+      "name": "添加到歌单 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/AddToPlaylistScreen.kt",
+      "designPng": "exports/core-reviewed/light-add-to-playlist.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-external-player",
+      "name": "外部文件播放 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "activities/ExternalPlaybackActivity.kt",
+      "designPng": "exports/core-reviewed/light-external-player.png",
+      "nativeVerification": "actual native screen and focused flow checked in MuMu"
+    },
+    {
+      "id": "light-crash",
+      "name": "遇到了一点问题 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "activities/CrashActivity.kt",
+      "designPng": "exports/core-reviewed/light-crash.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-guard-timeout",
+      "name": "休息一下，再继续听 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "activities/RhythmGuardTimeoutActivity.kt",
+      "designPng": "exports/core-reviewed/light-guard-timeout.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "library-liked",
+      "name": "喜欢的音乐",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt",
+      "designPng": "exports/core-reviewed/library-liked.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "library-album-artists",
+      "name": "专辑艺术家",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/library-album-artists.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "onboarding-library-setup",
+      "name": "音乐库布局",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/onboarding-library-setup.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-library-liked",
+      "name": "喜欢的音乐 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt",
+      "designPng": "exports/core-reviewed/light-library-liked.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-library-album-artists",
+      "name": "专辑艺术家 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/LibraryScreen.kt / ExplorerTabContent.kt",
+      "designPng": "exports/core-reviewed/light-library-album-artists.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-onboarding-library-setup",
+      "name": "音乐库布局 · 浅色",
+      "group": "core",
+      "kind": "page/state",
+      "source": "features/local/presentation/screens/OnboardingScreen.kt",
+      "designPng": "exports/core-reviewed/light-onboarding-library-setup.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "settings-root",
+      "name": "设置目录",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/SettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-root.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-themecustomization",
+      "name": "主题与调色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ThemeCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-themecustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-playercustomization",
+      "name": "播放器",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PlayerCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-playercustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-miniplayercustomization",
+      "name": "迷你播放器",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/MiniPlayerCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-miniplayercustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-expressiveshapes",
+      "name": "灵动形状",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ExpressiveShapesSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-expressiveshapes.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-homescreencustomization",
+      "name": "首页布局",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/HomeScreenCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-homescreencustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-library",
+      "name": "音乐库",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/LibrarySettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-library.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-lyrics",
+      "name": "歌词",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/LyricsSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-lyrics.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-gestures",
+      "name": "操作手势",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/GesturesSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-gestures.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-playback",
+      "name": "播放",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PlaybackSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-playback.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-queue",
+      "name": "播放队列",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/QueueSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-queue.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-replaygain",
+      "name": "音量均衡",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ReplayGainSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-replaygain.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-crossfade",
+      "name": "淡入淡出",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/CrossfadeSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-crossfade.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-mediascan",
+      "name": "媒体扫描",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/MediaScanSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-mediascan.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-artistseparators",
+      "name": "艺术家分隔符",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ArtistSeparatorsSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-artistseparators.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-playlists",
+      "name": "歌单",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PlaylistsSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-playlists.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-defaultplaylists",
+      "name": "默认歌单",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/DefaultPlaylistsSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-defaultplaylists.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-widget",
+      "name": "桌面小组件",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/WidgetSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-widget.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-notifications",
+      "name": "通知",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/NotificationsSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-notifications.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-rhythmguard",
+      "name": "听力保护",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/RhythmGuardSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-rhythmguard.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-performance",
+      "name": "性能与电池",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PerformanceSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-performance.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-cachemanagement",
+      "name": "缓存管理",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/CacheManagementSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-cachemanagement.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-backuprestore",
+      "name": "备份与恢复",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/BackupRestoreSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-backuprestore.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-apimanagement",
+      "name": "外部服务",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ApiManagementSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-apimanagement.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-go",
+      "name": "自建音乐库设置",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/GoSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-go.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-nativecapabilities",
+      "name": "设备能力",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/NativeCapabilitiesSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-nativecapabilities.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-externalcapabilities",
+      "name": "音频能力",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ExternalCapabilitiesSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-externalcapabilities.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-decoderextensions",
+      "name": "解码扩展",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/DecoderExtensionsSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-decoderextensions.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-experimentalfeatures",
+      "name": "实验室",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ExperimentalFeaturesScreen.kt",
+      "designPng": "exports/settings-current/settings-experimentalfeatures.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-festive",
+      "name": "节日效果",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/FestiveSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-festive.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-updates",
+      "name": "版本更新",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/UpdatesSettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-updates.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-about",
+      "name": "关于 Rhythm",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/AboutScreen.kt",
+      "designPng": "exports/settings-current/settings-about.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "settings-crashloghistory",
+      "name": "崩溃日志",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/CrashLogHistorySettingsScreen.kt",
+      "designPng": "exports/settings-current/settings-crashloghistory.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-root",
+      "name": "设置目录 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/SettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-root.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-themecustomization",
+      "name": "主题与调色 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ThemeCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-themecustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-playercustomization",
+      "name": "播放器 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PlayerCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-playercustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-miniplayercustomization",
+      "name": "迷你播放器 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/MiniPlayerCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-miniplayercustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-expressiveshapes",
+      "name": "灵动形状 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ExpressiveShapesSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-expressiveshapes.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-homescreencustomization",
+      "name": "首页布局 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/HomeScreenCustomizationSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-homescreencustomization.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-library",
+      "name": "音乐库 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/LibrarySettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-library.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-lyrics",
+      "name": "歌词 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/LyricsSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-lyrics.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-gestures",
+      "name": "操作手势 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/GesturesSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-gestures.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-playback",
+      "name": "播放 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PlaybackSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-playback.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-queue",
+      "name": "播放队列 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/QueueSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-queue.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-replaygain",
+      "name": "音量均衡 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ReplayGainSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-replaygain.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-crossfade",
+      "name": "淡入淡出 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/CrossfadeSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-crossfade.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-mediascan",
+      "name": "媒体扫描 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/MediaScanSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-mediascan.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-artistseparators",
+      "name": "艺术家分隔符 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ArtistSeparatorsSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-artistseparators.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-playlists",
+      "name": "歌单 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PlaylistsSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-playlists.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-defaultplaylists",
+      "name": "默认歌单 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/DefaultPlaylistsSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-defaultplaylists.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-widget",
+      "name": "桌面小组件 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/WidgetSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-widget.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-notifications",
+      "name": "通知 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/NotificationsSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-notifications.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-rhythmguard",
+      "name": "听力保护 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/RhythmGuardSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-rhythmguard.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-performance",
+      "name": "性能与电池 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/PerformanceSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-performance.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-cachemanagement",
+      "name": "缓存管理 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/CacheManagementSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-cachemanagement.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-backuprestore",
+      "name": "备份与恢复 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/BackupRestoreSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-backuprestore.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-apimanagement",
+      "name": "外部服务 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ApiManagementSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-apimanagement.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-go",
+      "name": "自建音乐库设置 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "features/streaming/presentation/screens/GoSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-go.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-nativecapabilities",
+      "name": "设备能力 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/NativeCapabilitiesSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-nativecapabilities.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-externalcapabilities",
+      "name": "音频能力 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ExternalCapabilitiesSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-externalcapabilities.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-decoderextensions",
+      "name": "解码扩展 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/DecoderExtensionsSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-decoderextensions.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-experimentalfeatures",
+      "name": "实验室 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/ExperimentalFeaturesScreen.kt",
+      "designPng": "exports/settings-current/light-settings-experimentalfeatures.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-festive",
+      "name": "节日效果 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/FestiveSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-festive.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-updates",
+      "name": "版本更新 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/UpdatesSettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-updates.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-about",
+      "name": "关于 Rhythm · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/AboutScreen.kt",
+      "designPng": "exports/settings-current/light-settings-about.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "light-settings-crashloghistory",
+      "name": "崩溃日志 · 浅色",
+      "group": "settings",
+      "kind": "page/state",
+      "source": "shared/presentation/screens/settings/CrashLogHistorySettingsScreen.kt",
+      "designPng": "exports/settings-current/light-settings-crashloghistory.png",
+      "nativeVerification": "actual initial screen captured in MuMu, both themes"
+    },
+    {
+      "id": "surface-queue",
+      "name": "播放队列",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "QueueBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-queue.png",
+      "nativeVerification": "actual native queue opened and dismissed in MuMu"
+    },
+    {
+      "id": "surface-song-menu",
+      "name": "雨后散步",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "SongOverflowBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-song-menu.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-song-info",
+      "name": "歌曲信息",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "SongInfoBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-song-info.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-add-playlist",
+      "name": "添加到歌单",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "AddToPlaylistBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-add-playlist.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-sleep-timer",
+      "name": "睡眠计时",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "SleepTimerBottomSheetNew.kt",
+      "designPng": "exports/surfaces-current/surface-sleep-timer.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-playback-quality",
+      "name": "播放音质",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "PlaybackQualityBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-playback-quality.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-speed-pitch",
+      "name": "速度与音调",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "PlaybackSpeedAndPitchBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-speed-pitch.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-language",
+      "name": "语言",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "LanguageSwitcher.kt",
+      "designPng": "exports/surfaces-current/surface-language.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-lyrics-edit",
+      "name": "编辑歌词",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "LyricsEditorBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-lyrics-edit.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-selection",
+      "name": "已选择 2 首",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "MultiSelectionBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-selection.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-reorder",
+      "name": "调整显示顺序",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "HomeSectionOrderBottomSheet.kt",
+      "designPng": "exports/surfaces-current/surface-reorder.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-delete",
+      "name": "移除下载",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "dialogs",
+      "designPng": "exports/surfaces-current/surface-delete.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-error",
+      "name": "连接未成功",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "StreamingServiceSetupScreen.kt",
+      "designPng": "exports/surfaces-current/surface-error.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "surface-download",
+      "name": "正在下载",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "StreamingMusicViewModel.kt",
+      "designPng": "exports/surfaces-current/surface-download.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "widget-music",
+      "name": "音乐播放器",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmMusicWidget.kt",
+      "designPng": "exports/surfaces-current/widget-music.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    },
+    {
+      "id": "widget-lyrics",
+      "name": "同步歌词",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmLyricsWidget.kt",
+      "designPng": "exports/surfaces-current/widget-lyrics.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    },
+    {
+      "id": "widget-stats",
+      "name": "聆听统计",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmStatsWidget.kt",
+      "designPng": "exports/surfaces-current/widget-stats.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    },
+    {
+      "id": "widget-cookie",
+      "name": "幸运饼干",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmCookieWidget.kt",
+      "designPng": "exports/surfaces-current/widget-cookie.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    },
+    {
+      "id": "light-surface-queue",
+      "name": "播放队列 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "QueueBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-queue.png",
+      "nativeVerification": "actual native queue opened and dismissed in MuMu"
+    },
+    {
+      "id": "light-surface-song-menu",
+      "name": "雨后散步 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "SongOverflowBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-song-menu.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-song-info",
+      "name": "歌曲信息 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "SongInfoBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-song-info.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-add-playlist",
+      "name": "添加到歌单 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "AddToPlaylistBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-add-playlist.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-sleep-timer",
+      "name": "睡眠计时 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "SleepTimerBottomSheetNew.kt",
+      "designPng": "exports/surfaces-current/light-surface-sleep-timer.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-playback-quality",
+      "name": "播放音质 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "PlaybackQualityBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-playback-quality.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-speed-pitch",
+      "name": "速度与音调 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "PlaybackSpeedAndPitchBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-speed-pitch.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-language",
+      "name": "语言 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "LanguageSwitcher.kt",
+      "designPng": "exports/surfaces-current/light-surface-language.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-lyrics-edit",
+      "name": "编辑歌词 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "LyricsEditorBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-lyrics-edit.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-selection",
+      "name": "已选择 2 首 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "MultiSelectionBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-selection.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-reorder",
+      "name": "调整显示顺序 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "HomeSectionOrderBottomSheet.kt",
+      "designPng": "exports/surfaces-current/light-surface-reorder.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-delete",
+      "name": "移除下载 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "dialogs",
+      "designPng": "exports/surfaces-current/light-surface-delete.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-error",
+      "name": "连接未成功 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "StreamingServiceSetupScreen.kt",
+      "designPng": "exports/surfaces-current/light-surface-error.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-surface-download",
+      "name": "正在下载 · 浅色",
+      "group": "surfaces",
+      "kind": "surface",
+      "source": "StreamingMusicViewModel.kt",
+      "designPng": "exports/surfaces-current/light-surface-download.png",
+      "nativeVerification": "shared-style-integrated; not individually compared"
+    },
+    {
+      "id": "light-widget-music",
+      "name": "音乐播放器 · 浅色",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmMusicWidget.kt",
+      "designPng": "exports/surfaces-current/light-widget-music.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    },
+    {
+      "id": "light-widget-lyrics",
+      "name": "同步歌词 · 浅色",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmLyricsWidget.kt",
+      "designPng": "exports/surfaces-current/light-widget-lyrics.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    },
+    {
+      "id": "light-widget-stats",
+      "name": "聆听统计 · 浅色",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmStatsWidget.kt",
+      "designPng": "exports/surfaces-current/light-widget-stats.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    },
+    {
+      "id": "light-widget-cookie",
+      "name": "幸运饼干 · 浅色",
+      "group": "surfaces",
+      "kind": "widget",
+      "source": "infrastructure/widget/glance/RhythmCookieWidget.kt",
+      "designPng": "exports/surfaces-current/light-widget-cookie.png",
+      "nativeVerification": "actual Android host initial state captured; launcher placement/actions not exhaustively tested"
+    }
+  ]
+}

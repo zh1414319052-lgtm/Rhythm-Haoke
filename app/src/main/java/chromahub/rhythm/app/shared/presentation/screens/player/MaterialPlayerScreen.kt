@@ -1296,7 +1296,31 @@ fun MaterialPlayerScreen(
         )
     }
 
-    FixedHeaderScreen(
+    val expressiveLayout by appSettings.expressiveShapesEnabled.collectAsState()
+    // The new standard layout has a deliberately compact default profile.
+    // Existing custom artwork/transport/progress profiles keep their full renderer.
+    if (!expressiveLayout && !isLandscapeTablet && !playerShowSeekButtons &&
+        !playerShowSongInfoOnArtwork && playerTextAlignment == "START" &&
+        playerProgressStyle == "THIN" && playerShowAudioQualityBadges) {
+        StudioPlayerSurface(
+            song = song, isPlaying = isPlaying, progress = progress,
+            isLoading = isMediaLoading || isSeeking, isFavorite = isFavorite,
+            shuffled = isShuffleEnabled, repeatMode = repeatMode,
+            onPlayPause = onPlayPause, onNext = onSkipNext, onPrevious = onSkipPrevious,
+            onSeek = onSeek, onBack = onBack, onFavorite = onToggleFavorite,
+            onShuffle = onToggleShuffle, onRepeat = onToggleRepeat,
+            onLyrics = onOpenFullScreenLyrics,
+            onQueue = { if (song != null) showQueueSheet = true else onQueueClick() },
+            onEqualizer = { navController.navigate(Screen.Equalizer.route) },
+            onMore = { showCompactChipsSheet = true },
+            onArtist = { song?.let { openArtistForSong(it) } },
+            onOutput = { showDeviceOutputSheet = true },
+            swipeEnabled = swipeToDismissEnabled && gesturePlayerSwipeDismiss,
+            artworkRadius = playerArtworkCornerRadius,
+            queuePosition = queuePosition, queueTotal = queueTotal,
+            canvas = if (canvasArtwork != null) {{ CanvasArtworkPlayer(primaryUrl = canvasArtwork.animated, fallbackUrl = canvasArtwork.videoUrl, isPlaying = isPlaying, modifier = Modifier.fillMaxSize()) }} else null
+        )
+    } else FixedHeaderScreen(
         title = stringResource(R.string.settings_player),
         showBackButton = true,
         onBackClick = {

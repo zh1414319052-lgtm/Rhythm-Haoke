@@ -85,9 +85,9 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun ExpressiveNavigationBar(
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
     contentColor: Color = MaterialTheme.colorScheme.contentColorFor(containerColor),
-    tonalElevation: Dp = NavigationBarDefaults.Elevation,
+    tonalElevation: Dp = 0.dp,
     windowInsets: WindowInsets = NavigationBarDefaults.windowInsets,
     content: @Composable RowScope.() -> Unit
 ) {
@@ -96,13 +96,13 @@ fun ExpressiveNavigationBar(
         color = containerColor,
         contentColor = contentColor,
         tonalElevation = tonalElevation,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        shape = RoundedCornerShape(0.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(windowInsets)
-                .height(80.dp)
+                .height(72.dp)
                 .padding(horizontal = 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
@@ -231,9 +231,9 @@ fun RowScope.ExpressiveNavigationBarItem(
         // Label
         if (label != null && (alwaysShowLabel || selected)) {
             Spacer(Modifier.height(4.dp))
-            Box {
-                label()
-            }
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.material3.LocalTextStyle provides MaterialTheme.typography.labelSmall
+            ) { label() }
         }
     }
 }

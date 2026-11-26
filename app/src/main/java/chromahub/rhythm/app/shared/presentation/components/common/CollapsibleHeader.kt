@@ -114,23 +114,22 @@ fun CollapsibleHeaderScreen(
     var showContent by remember { mutableStateOf(false) }
     
     LaunchedEffect(Unit) {
-        delay(50) // Small delay for smoother transition
         showContent = true
     }
     
     val contentAlpha by animateFloatAsState(
         targetValue = if (showContent) 1f else 0f,
-        animationSpec = tween(durationMillis = 400),
+        animationSpec = tween(durationMillis = 180),
         label = "contentAlpha"
     )
     
     val contentOffset by animateFloatAsState(
-        targetValue = if (showContent) 0f else 30f,
-        animationSpec = tween(durationMillis = 450),
+        targetValue = if (showContent) 0f else 12f,
+        animationSpec = tween(durationMillis = 200),
         label = "contentOffset"
     )
 
-    val headerBlendHeight = 24.dp
+    val headerBlendHeight = 8.dp
     val headerBlendBaseColor = if (containerColor == Color.Transparent) {
         MaterialTheme.colorScheme.surface
     } else {
@@ -146,7 +145,7 @@ fun CollapsibleHeaderScreen(
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
         topBar = {
             val collapsedFraction = scrollBehavior.state.collapsedFraction
-            val fontSize = (24 + (32 - 24) * (1 - collapsedFraction)).sp // Interpolate between 24sp and 32sp
+            val fontSize = (24 + (30 - 24) * (1 - collapsedFraction)).sp
 
             Column(
                 modifier = Modifier.onGloballyPositioned { coordinates ->
@@ -155,8 +154,8 @@ fun CollapsibleHeaderScreen(
                     }
                 }
             ) {
-                Spacer(modifier = Modifier.height(10.dp)) // Add more padding before the header starts
-                LargeTopAppBar(
+
+                androidx.compose.material3.TopAppBar(
                     title = {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -219,15 +218,19 @@ fun CollapsibleHeaderScreen(
                                 )
                             }
                             if (shouldShowTitle) {
-                                Text(
-                                    text = title,
-                                    style = MaterialTheme.typography.headlineLarge.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = fontSize
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                Column {
+                                    if (!showBackButton && collapsedFraction < .5f) Text(
+                                        "Rhythm", fontSize = 14.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    Text(
+                                        text = title,
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = if (showBackButton) 24.sp else fontSize,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
                     },
@@ -680,7 +683,7 @@ fun FixedHeaderScreen(
                             Text(
                                 text = title,
                                 style = MaterialTheme.typography.headlineMedium.copy(
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     fontSize = 24.sp
                                 ),
                                 maxLines = 1,

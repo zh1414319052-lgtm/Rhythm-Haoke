@@ -30,5 +30,4 @@
     <locale android:name="uz"/> <!-- Uzbek -->
     <locale android:name="vi"/> <!-- Vietnamese -->
     <locale android:name="zh"/> <!-- Chinese (Simplified) -->
-    <locale android:name="zh-TW"/> <!-- Chinese (Traditional) -->
 </locale-config>
